@@ -9,7 +9,6 @@ const { showHeading = true } = Astro.props;
 
 function criarLinkWhatsApp(mensagem: string) {
   const url = new URL('https://wa.me');
-  url.pathname = '/5511994442840';
   url.searchParams.set('text', mensagem);
   return url.toString();
 }
