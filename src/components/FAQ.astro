@@ -1,7 +1,10 @@
 ---
 import { faqs } from '../data/siteData';
 
-const whatsappDuvidas = "https://wa.me.";
+const whatsappUrl = new URL('https://wa.me');
+whatsappUrl.pathname = '/5511994442840';
+whatsappUrl.searchParams.set('text', 'Olá! Tenho uma dúvida sobre a Fort a Fit.');
+const whatsappDuvidas = whatsappUrl.toString();
 ---
 
 <section id="faq" class="py-20 bg-slate-800">
