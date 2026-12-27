@@ -116,14 +116,14 @@ export const classes = [
 export const pricingPlans = [
   {
     name: "Musculação ou Pilates",
-    price: "Sob consulta",
+    price: "Individual",
     period: "2x ou 3x na semana",
     features: ["Turmas reduzidas (máx. 4 alunas)", "Avaliação física inicial completa", "Monitoramento pré e pós-treino", "Estacionamento exclusivo"],
     popular: false,
   },
   {
     name: "Combo Musculação + Pilates",
-    price: "Mais Escolhido",
+    price: "Melhor Custo-Benefício",
     period: "Plano completo",
     features: ["Acesso às duas modalidades", "Acompanhamento individualizado", "Protocolo de segurança completo", "Horários flexíveis com agendamento", "Desconto especial na loja do estúdio"],
     popular: true,
@@ -136,6 +136,7 @@ export const pricingPlans = [
     popular: false,
   },
 ];
+
 
 export const testimonials = [
   { name: "Mariana Silva", role: "Aluna de Musculação e Pilates", content: "O diferencial de ter no máximo 4 alunas por horário muda tudo. Me sinto muito segura, acolhida e finalmente consegui manter constância nos treinos!", rating: 5 },
