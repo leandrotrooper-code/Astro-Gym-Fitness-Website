@@ -8,14 +8,15 @@ export const siteData = {
   social: {
     facebook: "https://facebook.com",
     instagram: "https://instagram.com",
-    twitter: "https://instagram.com",
-    youtube: "https://instagram.com",
+    twitter: "https://x.com",
+    whatsapp: "https://wa.me",
   },
 };
 
 export const socialLinks = [
   { name: "instagram", icon: "ri-instagram-fill", label: "Instagram" },
   { name: "facebook", icon: "ri-facebook-fill", label: "Facebook" },
+  { name: "twitter", icon: "ri-twitter-x-fill", label: "X (Twitter)" },
   { name: "whatsapp", icon: "ri-whatsapp-fill", label: "WhatsApp" },
 ];
 
