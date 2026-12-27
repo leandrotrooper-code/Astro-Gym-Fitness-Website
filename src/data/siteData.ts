@@ -5,11 +5,11 @@ export const siteData = {
   address: "Benedito Viêira Silva, 280 - Centro - Piracaia - SP",
   phone: "(11) 99444-2840",
   email: "atendimento@fortafit.com.br",
-  social: {
-    facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
-    twitter: "https://x.com",
-    whatsapp: "https://wa.me",
+    social: {
+    facebook: new URL("/studiofortafit", "https://facebook.com").toString(),
+    instagram: new URL("/studiofortafit", "https://instagram.com").toString(),
+    twitter: new URL("/studiofortafit", "https://x.com").toString(),
+    whatsapp: new URL("/5511994442840", "https://wa.me").toString(),
   },
 };
 
