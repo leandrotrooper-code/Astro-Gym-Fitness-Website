@@ -1,14 +1,16 @@
 ---
 import { Image } from 'astro:assets';
 import { successStories } from '../data/siteData';
+
+const whatsappAgendar = "https://wa.me.";
 ---
 
 <section id="success-stories" class="py-20 bg-slate-800">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-16">
-      <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Success Stories</h2>
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Resultados das Nossas Alunas</h2>
       <p class="text-xl text-gray-300 max-w-2xl mx-auto">
-        Real transformations from real members
+        Transformações reais com acompanhamento próximo e segurança em cada etapa
       </p>
     </div>
 
@@ -19,37 +21,37 @@ import { successStories } from '../data/siteData';
             <div class="relative aspect-3/4 rounded-lg overflow-hidden">
               <Image
                 src={story.beforeImage}
-                alt={`${story.name} before`}
+                alt={`${story.name} início`}
                 width={400}
                 height={600}
                 class="w-full h-full object-cover"
                 loading="lazy"
               />
-              <div class="absolute bottom-2 left-2 bg-red-500/90 text-white text-xs px-2 py-1 rounded font-bold">
-                Before
+              <div class="absolute bottom-2 left-2 bg-slate-800/90 text-white text-xs px-2 py-1 rounded font-bold">
+                Início
               </div>
             </div>
             <div class="relative aspect-3/4 rounded-lg overflow-hidden">
               <Image
                 src={story.afterImage}
-                alt={`${story.name} after`}
+                alt={`${story.name} evolução`}
                 width={400}
                 height={600}
                 class="w-full h-full object-cover"
                 loading="lazy"
               />
-              <div class="absolute bottom-2 left-2 bg-green-500/90 text-white text-xs px-2 py-1 rounded font-bold">
-                After
+              <div class="absolute bottom-2 left-2 bg-emerald-600/90 text-white text-xs px-2 py-1 rounded font-bold">
+                Evolução
               </div>
             </div>
           </div>
           <div class="p-6">
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center justify-between mb-4 gap-2">
               <div>
                 <h3 class="text-xl font-bold text-white">{story.name}</h3>
-                <p class="text-sm text-gray-400">{story.age} years old • {story.duration}</p>
+                <p class="text-sm text-gray-400">{story.age} anos • {story.duration}</p>
               </div>
-              <div class="bg-orange-500/10 text-orange-500 px-4 py-2 rounded-lg font-bold text-sm">
+              <div class="bg-orange-500/10 text-orange-500 px-3 py-1.5 rounded-lg font-bold text-sm text-right">
                 {story.result}
               </div>
             </div>
@@ -61,11 +63,13 @@ import { successStories } from '../data/siteData';
 
     <div class="text-center mt-12">
       <a
-        href="/contact"
+        href={whatsappAgendar}
+        target="_blank"
+        rel="noopener noreferrer"
         class="inline-flex items-center gap-3 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105"
       >
-        Start Your Journey
-        <i class="ri-arrow-right-line"></i>
+        Agendar Aula Experimental
+        <i class="ri-whatsapp-line"></i>
       </a>
     </div>
   </div>
