@@ -1,8 +1,10 @@
 ---
 import { siteData, navigation, socialLinks, contactInfo } from '../data/siteData';
 
-const whatsappAgendar = "https://wa.me.";
-
+const whatsappUrl = new URL('https://wa.me');
+whatsappUrl.pathname = '/5511994442840';
+whatsappUrl.searchParams.set('text', 'Olá! Gostaria de agendar uma aula experimental na Fort a Fit.');
+const whatsappAgendar = whatsappUrl.toString();
 ---
 
 <footer class="bg-slate-900 border-t border-slate-800">
@@ -91,4 +93,3 @@ const whatsappAgendar = "https://wa.me.";
     </div>
   </div>
 </footer>
-
