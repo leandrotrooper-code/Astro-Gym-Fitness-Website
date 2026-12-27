@@ -149,7 +149,7 @@ export const facilities = [
   { title: "Estúdio de Pilates", description: "Aparelhos completos e acessórios para alinhamento postural, força e flexibilidade.", image: "https://unsplash.com" },
   { title: "Avaliação e Monitoramento", description: "Aferição cardíaca, arterial e de oxigenação para sua total segurança em cada treino.", image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop&q=80" },
   { title: "Espaço LPF e Funcional", description: "Área dedicada para exercícios respiratórios, core e mobilidade articular.", image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=600&fit=crop&q=80" },
-  { title: title: "Moda Fitness e Suplementos", description: "Moda fitness selecionada e suplementação (whey, creatina e acessórios) no estúdio.", image: "https://unsplash.com" },
+  { title: "Moda Fitness e Suplementos", description: "Moda fitness selecionada e suplementação (whey, creatina e acessórios) no estúdio.", image: "https://unsplash.com" },
   { title: "Estacionamento Exclusivo", description: "Vagas exclusivas para alunas no centro de Piracaia, garantindo praticidade e segurança.", image: "https://unsplash.com" },
 ];
 
