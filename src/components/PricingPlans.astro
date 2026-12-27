@@ -6,7 +6,13 @@ interface Props {
 }
 
 const { showHeading = true } = Astro.props;
-const whatsappBase = "https://wa.me";
+
+function criarLinkWhatsApp(mensagem: string) {
+  const url = new URL('https://wa.me');
+  url.pathname = '/5511994442840';
+  url.searchParams.set('text', mensagem);
+  return url.toString();
+}
 ---
 
 <section id="pricing" class="py-20 bg-slate-800">
@@ -21,35 +27,38 @@ const whatsappBase = "https://wa.me";
     )}
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
       {pricingPlans.map((plan) => {
-        const mensagem = encodeURIComponent(`Olá! Gostaria de consultar valores e horários do plano "${plan.name}" na Fort a Fit.`);
+        const linkPlano = criarLinkWhatsApp(
+          `Olá! Gostaria de consultar valores e horários do plano "${plan.name}" na Fort a Fit.`
+        );
         return (
           <div
-            class={`bg-slate-900 p-8 rounded-xl border-2 ${
+            class={`bg-slate-900 p-8 rounded-xl border-2 flex flex-col justify-between ${
               plan.popular
-                ? 'border-orange-500 transform scale-105 shadow-lg shadow-orange-500/20'
+                ? 'border-orange-500 transform md:scale-105 shadow-lg shadow-orange-500/20'
                 : 'border-slate-700'
             } hover:border-orange-500 transition-all`}
           >
-            {plan.popular && (
-              <div class="bg-orange-500 text-white text-sm font-bold px-4 py-1 rounded-full inline-block mb-4">
-                Melhor Custo-Benefício
+            <div>
+              {plan.price && (
+                <div class="bg-orange-500 text-white text-sm font-bold px-4 py-1 rounded-full inline-block mb-4">
+                  {plan.price}
+                </div>
+              )}
+              <h3 class="text-2xl font-bold text-white mb-2">{plan.name}</h3>
+              <div class="mb-6">
+                <span class="text-gray-400 text-base font-medium">{plan.period}</span>
               </div>
-            )}
-            <h3 class="text-2xl font-bold text-white mb-2">{plan.name}</h3>
-            <div class="mb-6">
-              <span class="text-3xl font-bold text-white block">{plan.price}</span>
-              <span class="text-gray-400 text-sm">{plan.period}</span>
+              <ul class="space-y-4 mb-8">
+                {plan.features.map((feature) => (
+                  <li class="flex items-start text-gray-300 gap-3">
+                    <i class="ri-checkbox-circle-fill text-orange-500 text-xl shrink-0 mt-0.5"></i>
+                    <span class="leading-relaxed">{feature}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul class="space-y-4 mb-8">
-              {plan.features.map((feature) => (
-                <li class="flex items-start text-gray-300 gap-3">
-                  <i class="ri-checkbox-circle-fill text-orange-500 text-xl shrink-0 mt-0.5"></i>
-                  <span class="leading-relaxed">{feature}</span>
-                </li>
-              ))}
-            </ul>
             <a
-              href={`${whatsappBase}${mensagem}`}
+              href={linkPlano}
               target="_blank"
               rel="noopener noreferrer"
               class={`w-full px-6 py-4 rounded-lg font-bold text-lg transition-all flex items-center justify-center gap-3 ${
