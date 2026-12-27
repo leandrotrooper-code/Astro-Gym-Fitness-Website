@@ -1,7 +1,12 @@
 ---
 import { classSchedule } from '../data/siteData';
 
-const whatsappBase = "https://wa.me";
+function criarLinkWhatsApp(mensagem: string) {
+  const url = new URL('https://wa.me');
+  url.pathname = '/5511994442840';
+  url.searchParams.set('text', mensagem);
+  return url.toString();
+}
 ---
 
 <section id="schedule" class="py-20 bg-slate-900">
@@ -27,7 +32,9 @@ const whatsappBase = "https://wa.me";
             </thead>
             <tbody class="divide-y divide-slate-700">
               {classSchedule.map((schedule) => {
-                const mensagem = encodeURIComponent(`Olá! Gostaria de agendar um horário para ${schedule.class} (${schedule.time}) na Fort a Fit.`);
+                const linkHorario = criarLinkWhatsApp(
+                  `Olá! Gostaria de agendar um horário para ${schedule.class} (${schedule.time}) na Fort a Fit.`
+                );
                 return (
                   <tr class="hover:bg-slate-700/50 transition-colors">
                     <td class="px-6 py-4 whitespace-nowrap">
@@ -44,7 +51,7 @@ const whatsappBase = "https://wa.me";
                     </td>
                     <td class="px-6 py-4">
                       <a
-                        href={`${whatsappBase}${mensagem}`}
+                        href={linkHorario}
                         target="_blank"
                         rel="noopener noreferrer"
                         class="text-orange-500 hover:text-orange-400 font-semibold flex items-center gap-2"
@@ -74,5 +81,3 @@ const whatsappBase = "https://wa.me";
     </div>
   </div>
 </section>
-
-
