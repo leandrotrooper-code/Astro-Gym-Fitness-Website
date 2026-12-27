@@ -1,5 +1,7 @@
 ---
 import { navigation, siteData } from '../data/siteData';
+
+const whatsappAgendar = "https://wa.me.";
 ---
 
 <header class="fixed flex items-center justify-center w-full z-50 bg-slate-900/95 backdrop-blur-sm border-b border-slate-800">
@@ -13,7 +15,7 @@ import { navigation, siteData } from '../data/siteData';
       </div>
 
       <!-- Desktop Navigation -->
-      <div class="hidden md:flex md:items-center md:justify-center md:gap-8">
+      <div class="hidden md:flex md:items-center md:justify-center md:gap-6">
         {navigation.map((item) => (
           <a
             href={item.href}
@@ -23,11 +25,13 @@ import { navigation, siteData } from '../data/siteData';
           </a>
         ))}
         <a
-          href="/contact"
-          class="bg-orange-500 hover:bg-orange-600 text-white rounded-lg font-semibold transition-all duration-200 inline-flex items-center justify-center gap-2 px-6 py-2.5"
+          href={whatsappAgendar}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-orange-500 hover:bg-orange-600 text-white rounded-lg font-semibold transition-all duration-200 inline-flex items-center justify-center gap-2 px-5 py-2.5"
         >
-          Join Now
-          <i class="ri-arrow-right-line"></i>
+          Agendar Aula
+          <i class="ri-whatsapp-line"></i>
         </a>
       </div>
 
@@ -35,7 +39,7 @@ import { navigation, siteData } from '../data/siteData';
       <button
         id="mobile-menu-button"
         class="md:hidden text-white p-2 flex items-center justify-center"
-        aria-label="Toggle menu"
+        aria-label="Abrir menu"
       >
         <i id="menu-icon" class="ri-menu-line text-2xl"></i>
         <i id="close-icon" class="ri-close-line text-2xl hidden"></i>
@@ -56,11 +60,13 @@ import { navigation, siteData } from '../data/siteData';
         </a>
       ))}
       <a
-        href="/contact"
+        href={whatsappAgendar}
+        target="_blank"
+        rel="noopener noreferrer"
         class="flex items-center justify-center gap-2 px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-center font-semibold transition-all duration-200 mt-2 shadow-md hover:shadow-lg"
       >
-        Join Now
-        <i class="ri-arrow-right-line"></i>
+        Agendar Aula
+        <i class="ri-whatsapp-line"></i>
       </a>
     </div>
   </nav>
@@ -78,4 +84,3 @@ import { navigation, siteData } from '../data/siteData';
     closeIcon?.classList.toggle('hidden');
   });
 </script>
-
