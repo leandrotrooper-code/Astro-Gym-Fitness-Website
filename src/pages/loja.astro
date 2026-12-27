@@ -1,0 +1,169 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const whatsappBase = "https://wa.me";
+
+const modaFitness = [
+  {
+    nome: "Conjunto Fitness Cintura Alta",
+    categoria: "Moda Fitness",
+    descricao: "Top com sustentação média + legging de alta compressão e zero transparência. Tamanhos P, M e G.",
+    preco: "R$ 149,90",
+    imagem: "https://unsplash.com",
+  },
+  {
+    nome: "Legging Modeladora Poliamida",
+    categoria: "Moda Fitness",
+    descricao: "Tecido respirável com toque macio e cós anatômico para musculação e Pilates. Tamanhos P, M e G.",
+    preco: "R$ 99,90",
+    imagem: "https://unsplash.com",
+  },
+  {
+    nome: "Top Nadador com Bojo Removível",
+    categoria: "Moda Fitness",
+    descricao: "Conforto e segurança para treinos de força e mobilidade. Disponível em várias cores.",
+    preco: "R$ 69,90",
+    imagem: "https://unsplash.com",
+  },
+];
+
+const suplementos = [
+  {
+    nome: "Whey Protein Concentrado 900g",
+    categoria: "Suplementos",
+    descricao: "Alta concentração proteica para recuperação muscular e ganho de massa magra. Sabores Chocolate e Baunilha.",
+    preco: "R$ 139,90",
+    imagem: "https://unsplash.com",
+  },
+  {
+    nome: "Creatina Monohidratada 300g",
+    categoria: "Suplementos",
+    descricao: "100% pura para aumento de força, energia nos treinos e melhora da performance.",
+    preco: "R$ 89,90",
+    imagem: "https://unsplash.com",
+  },
+  {
+    nome: "Pré-Treino Feminino / Termogênico",
+    categoria: "Suplementos",
+    descricao: "Mais disposição, foco e energia para aproveitar cada minuto da sua aula.",
+    preco: "R$ 94,90",
+    imagem: "https://unsplash.com",
+  },
+];
+---
+
+<Layout title="Loja - Moda Fitness e Suplementos | Fort a Fit">
+  <section class="pt-32 pb-16 bg-gradient-to-b from-zinc-900 to-zinc-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-rose-500/10 text-rose-400 font-semibold text-sm mb-4">
+        Boutique & Suplementação
+      </span>
+      <h1 class="text-4xl md:text-5xl font-bold mb-6">
+        Moda Fitness e Suplementos
+      </h1>
+      <p class="text-lg text-zinc-300 max-w-2xl mx-auto">
+        Peças selecionadas com conforto e zero transparência, além de suplementos de qualidade para potencializar seus resultados. Retire no estúdio em Piracaia ou peça pelo WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <!-- Seção Moda Fitness -->
+  <section class="py-16 bg-zinc-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 border-b border-zinc-800 pb-4">
+        <div>
+          <h2 class="text-3xl font-bold">Moda Fitness</h2>
+          <p class="text-zinc-400 mt-1">Conforto, estilo e sustentação para Musculação e Pilates</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {modaFitness.map((item) => {
+          const mensagem = encodeURIComponent(`Olá! Tenho interesse no produto da Loja Fort a Fit: ${item.nome} (${item.preco}). Gostaria de verificar disponibilidade de tamanho/cor.`);
+          return (
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-rose-500/50 transition-all">
+              <div>
+                <img src={item.imagem} alt={item.nome} class="w-full h-60 object-cover" />
+                <div class="p-6">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">{item.categoria}</span>
+                  <h3 class="text-xl font-bold mt-1 mb-2">{item.nome}</h3>
+                  <p class="text-zinc-400 text-sm mb-4">{item.descricao}</p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-zinc-800/80">
+                <span class="text-2xl font-bold text-white">{item.preco}</span>
+                <a
+                  href={`${whatsappBase}${mensagem}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2.5 rounded-xl transition-colors text-sm"
+                >
+                  <i class="ri-whatsapp-line text-lg"></i>
+                  Pedir no WhatsApp
+                </a>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Suplementos -->
+  <section class="py-16 bg-zinc-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 border-b border-zinc-800 pb-4">
+        <div>
+          <h2 class="text-3xl font-bold">Suplementos</h2>
+          <p class="text-zinc-400 mt-1">Nutrição e energia para sua rotina de treinos</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {suplementos.map((item) => {
+          const mensagem = encodeURIComponent(`Olá! Tenho interesse no suplemento da Loja Fort a Fit: ${item.nome} (${item.preco}). Está disponível no estúdio?`);
+          return (
+            <div class="bg-zinc-950 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-rose-500/50 transition-all">
+              <div>
+                <img src={item.imagem} alt={item.nome} class="w-full h-60 object-cover" />
+                <div class="p-6">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">{item.categoria}</span>
+                  <h3 class="text-xl font-bold mt-1 mb-2">{item.nome}</h3>
+                  <p class="text-zinc-400 text-sm mb-4">{item.descricao}</p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-zinc-800/80">
+                <span class="text-2xl font-bold text-white">{item.preco}</span>
+                <a
+                  href={`${whatsappBase}${mensagem}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2.5 rounded-xl transition-colors text-sm"
+                >
+                  <i class="ri-whatsapp-line text-lg"></i>
+                  Pedir no WhatsApp
+                </a>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div class="mt-14 bg-zinc-950 border border-zinc-800 rounded-2xl p-8 text-center">
+        <h3 class="text-2xl font-bold mb-2">Procurando algum item específico?</h3>
+        <p class="text-zinc-400 mb-6">
+          Alunas do Combo Musculação + Pilates têm desconto especial nos produtos do estúdio. Consulte nosso estoque atualizado!
+        </p>
+        <a
+          href={`${whatsappBase}${encodeURIComponent("Olá! Gostaria de ver o catálogo completo de Moda Fitness e Suplementos da Fort a Fit.")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-500 text-white font-semibold px-6 py-3 rounded-xl transition-colors"
+        >
+          <i class="ri-whatsapp-line text-xl"></i>
+          Consultar Catálogo no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
