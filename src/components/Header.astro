@@ -1,5 +1,5 @@
 ---
-import { navigation, siteData } from '../data/siteData';
+import { navigation } from '../data/siteData';
 
 const whatsappUrl = new URL('https://wa.me');
 whatsappUrl.pathname = '/5511994442840';
@@ -8,12 +8,16 @@ const whatsappAgendar = whatsappUrl.toString();
 ---
 
 <header class="fixed flex items-center justify-center w-full z-50 bg-slate-900/95 backdrop-blur-sm border-b border-slate-800">
-  <nav class="max-w-5xl w-full px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between py-4">
+  <nav class="max-w-6xl w-full px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between py-3">
       <!-- Logo -->
       <div class="shrink-0 flex items-center">
-        <a href="/" class="text-2xl font-bold text-orange-500 font-heading tracking-tight">
-          {siteData.name}
+        <a href="/" class="flex items-center">
+          <img
+            src="/logo.png"
+            alt="Fort a Fit - Studio Feminino de Musculação e Pilates"
+            class="h-12 md:h-14 w-auto object-contain"
+          />
         </a>
       </div>
 
@@ -87,4 +91,3 @@ const whatsappAgendar = whatsappUrl.toString();
     closeIcon?.classList.toggle('hidden');
   });
 </script>
-
