@@ -5,8 +5,8 @@ import { siteData, trainers, history } from "../data/siteData";
 ---
 
 <Layout
-  title={`About Us - ${siteData.name}`}
-  description="Learn about our mission, values, and expert trainers"
+  title={`Quem Somos - ${siteData.name}`}
+  description="Conheça nossa missão, nossos valores e nossa equipe de profissionais"
 >
   <!-- Hero Section -->
   <section
@@ -15,11 +15,11 @@ import { siteData, trainers, history } from "../data/siteData";
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto">
         <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">
-          About {siteData.name}
+          Sobre a {siteData.name}
         </h1>
         <p class="text-xl text-gray-300">
-          We're dedicated to helping you achieve your fitness goals and live a
-          healthier life
+          Somos dedicados a ajudar você a alcançar seus objetivos e viver uma
+          vida mais saudável
         </p>
       </div>
     </div>
@@ -30,19 +30,19 @@ import { siteData, trainers, history } from "../data/siteData";
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-4xl mx-auto">
         <h2 class="text-4xl font-bold text-white mb-8 text-center">
-          Our Mission
+          Nossa Missão
         </h2>
         <div class="prose prose-invert max-w-none">
           <p class="text-xl text-gray-300 mb-6">
-            At {siteData.name}, we believe that fitness is not just about
-            physical strength, but about building confidence, discipline, and a
-            positive mindset. Our mission is to create an inclusive community
-            where everyone feels welcome and supported on their fitness journey.
+            Na {siteData.name}, acreditamos que treinar vai muito além da força
+            física: trata-se de construir confiança, disciplina e uma
+            mentalidade positiva. Nossa missão é criar um espaço acolhedor onde
+            cada aluna se sinta bem-vinda e apoiada em toda a sua jornada.
           </p>
           <p class="text-lg text-gray-400 mb-6">
-            We provide state-of-the-art facilities, expert guidance, and a
-            supportive environment that empowers our members to push their
-            limits and achieve extraordinary results.
+            Oferecemos uma estrutura completa, acompanhamento especializado e um
+            ambiente seguro que motiva você a superar seus limites e conquistar
+            resultados reais.
           </p>
         </div>
       </div>
@@ -53,7 +53,7 @@ import { siteData, trainers, history } from "../data/siteData";
   <section class="py-20 bg-slate-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-4xl font-bold text-white mb-12 text-center">
-        Our Values
+        Nossos Valores
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
         <div
@@ -64,10 +64,10 @@ import { siteData, trainers, history } from "../data/siteData";
           >
             <i class="ri-trophy-line text-4xl text-orange-500"></i>
           </div>
-          <h3 class="text-2xl font-bold text-white mb-3">Excellence</h3>
+          <h3 class="text-2xl font-bold text-white mb-3">Excelência</h3>
           <p class="text-gray-400 leading-relaxed">
-            We strive for excellence in everything we do, from our facilities to
-            our service
+            Buscamos excelência em tudo o que fazemos, da nossa estrutura ao
+            atendimento individualizado
           </p>
         </div>
         <div
@@ -78,9 +78,9 @@ import { siteData, trainers, history } from "../data/siteData";
           >
             <i class="ri-hand-heart-line text-4xl text-orange-500"></i>
           </div>
-          <h3 class="text-2xl font-bold text-white mb-3">Community</h3>
+          <h3 class="text-2xl font-bold text-white mb-3">Acolhimento</h3>
           <p class="text-gray-400 leading-relaxed">
-            Building a supportive community where everyone can thrive together
+            Construímos uma comunidade de apoio onde todas podem evoluir juntas
           </p>
         </div>
         <div
@@ -91,9 +91,10 @@ import { siteData, trainers, history } from "../data/siteData";
           >
             <i class="ri-focus-3-line text-4xl text-orange-500"></i>
           </div>
-          <h3 class="text-2xl font-bold text-white mb-3">Results</h3>
+          <h3 class="text-2xl font-bold text-white mb-3">Resultados</h3>
           <p class="text-gray-400 leading-relaxed">
-            Focused on delivering real, measurable results for every member
+            Foco em entregar resultados reais, seguros e mensuráveis para cada
+            aluna
           </p>
         </div>
       </div>
@@ -104,7 +105,7 @@ import { siteData, trainers, history } from "../data/siteData";
   <section class="py-20 bg-slate-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-4xl font-bold text-white mb-12 text-center">
-        Our Journey
+        Nossa Trajetória
       </h2>
       <div class="max-w-4xl mx-auto">
         <div class="relative">
@@ -151,10 +152,10 @@ import { siteData, trainers, history } from "../data/siteData";
   <section class="py-20 bg-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-4xl font-bold text-white mb-4 text-center">
-        Expert Trainers
+        Nossa Equipe
       </h2>
       <p class="text-xl text-gray-300 mb-12 text-center max-w-2xl mx-auto">
-        Meet our certified professionals dedicated to your success
+        Conheça as profissionais certificadas dedicadas à sua evolução
       </p>
       <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-8">
         {
@@ -189,7 +190,7 @@ import { siteData, trainers, history } from "../data/siteData";
                     {trainer.specialization}
                   </p>
                   <p class="text-gray-500 text-xs">
-                    {trainer.experience} experience
+                    {trainer.experience} de experiência
                   </p>
                 </div>
                 <p class="text-gray-300 text-sm leading-relaxed mb-4 text-center">
