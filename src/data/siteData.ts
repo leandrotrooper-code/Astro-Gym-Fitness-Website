@@ -22,7 +22,7 @@ export const socialLinks = [
 
 export const contactInfo = [
   { icon: "ri-map-pin-line", title: "Endereço", content: siteData.address, link: null },
-  { icon: "ri-whatsapp-line", title: "WhatsApp e Telefone", content: siteData.phone, link: "https://wa.me" },
+  { icon: "ri-whatsapp-line", title: "WhatsApp e Telefone", content: siteData.phone, link: siteData.social.whatsapp },
   { icon: "ri-mail-line", title: "E-mail", content: siteData.email, link: `mailto:${siteData.email}` },
   { icon: "ri-time-line", title: "Horário de Atendimento", content: ["Segunda a Sexta: 6h às 21h (com agendamento)", "Sábado: 8h às 12h"], link: null },
 ];
