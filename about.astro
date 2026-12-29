@@ -1,0 +1,145 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import { siteData, trainers, history } from "../data/siteData";
+---
+
+<Layout
+  title={`Quem Somos - ${siteData.name}`}
+  description="Conheça nossa missão, nossos valores e nossa equipe de profissionais"
+>
+  <!-- Hero Section -->
+  <section
+    class="pt-32 pb-20 bg-linear-to-br from-[#121016] via-[#1D1924] to-[#121016]"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">
+          Sobre a {siteData.name}
+        </h1>
+        <p class="text-xl text-gray-300">
+          Somos dedicados a ajudar você a alcançar seus objetivos e viver uma
+          vida mais saudável
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="py-20 bg-[#1D1924]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-4xl font-bold text-white mb-8 text-center">
+          Nossa Missão
+        </h2>
+        <div class="prose prose-invert max-w-none">
+          <p class="text-xl text-gray-300 mb-6">
+            Na {siteData.name}, acreditamos que treinar vai muito além da força
+            física: trata-se de construir confiança, disciplina e uma
+            mentalidade positiva. Nossa missão é criar um espaço acolhedor onde
+            cada aluna se sinta bem-vinda e apoiada em toda a sua jornada.
+          </p>
+          <p class="text-lg text-gray-400 mb-6">
+            Oferecemos uma estrutura completa, acompanhamento especializado e um
+            ambiente seguro que motiva você a superar seus limites e conquistar
+            resultados reais.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="py-20 bg-[#121016]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold text-white mb-12 text-center">
+        Nossos Valores
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div
+          class="bg-[#1D1924] p-8 rounded-xl border border-[#2E2838] text-center hover:border-fuchsia-500 transition-all"
+        >
+          <div
+            class="w-20 h-20 bg-fuchsia-500/10 rounded-lg flex items-center justify-center mx-auto mb-6"
+          >
+            <i class="ri-trophy-line text-4xl text-fuchsia-400"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-3">Excelência</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Buscamos excelência em tudo o que fazemos, da nossa estrutura ao
+            atendimento individualizado
+          </p>
+        </div>
+        <div
+          class="bg-[#1D1924] p-8 rounded-xl border border-[#2E2838] text-center hover:border-fuchsia-500 transition-all"
+        >
+          <div
+            class="w-20 h-20 bg-fuchsia-500/10 rounded-lg flex items-center justify-center mx-auto mb-6"
+          >
+            <i class="ri-hand-heart-line text-4xl text-fuchsia-400"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-3">Acolhimento</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Construímos uma comunidade de apoio onde todas podem evoluir juntas
+          </p>
+        </div>
+        <div
+          class="bg-[#1D1924] p-8 rounded-xl border border-[#2E2838] text-center hover:border-fuchsia-500 transition-all"
+        >
+          <div
+            class="w-20 h-20 bg-fuchsia-500/10 rounded-lg flex items-center justify-center mx-auto mb-6"
+          >
+            <i class="ri-focus-3-line text-4xl text-fuchsia-400"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-3">Resultados</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Foco em entregar resultados reais, seguros e mensuráveis para cada
+            aluna
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History/Timeline Section -->
+  <section class="py-20 bg-[#121016]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold text-white mb-12 text-center">
+        Nossa Trajetória
+      </h2>
+      <div class="max-w-4xl mx-auto">
+        <div class="relative">
+          <!-- Timeline Line -->
+          <div
+            class="absolute left-8 top-0 bottom-0 w-0.5 bg-fuchsia-500/30 hidden md:block"
+          >
+          </div>
+
+          <div class="space-y-12">
+            {
+              history.map((milestone) => (
+                <div class="relative flex items-start gap-6">
+                  <div class="hidden md:block shrink-0">
+                    <div class="w-16 h-16 bg-fuchsia-500 rounded-full flex items-center justify-center border-4 border-[#121016]">
+                      <span class="text-white font-bold text-sm">
+                        {milestone.year}
+                      </span>
+                    </div>
+                  </div>
+                  <div class="flex-1 bg-[#1D1924] p-6 rounded-xl border border-[#2E2838] hover:border-fuchsia-500 transition-all">
+                    <div class="md:hidden mb-2">
+                      <span class="bg-fuchsia-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                        {milestone.year}
+                      </span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">
+                      {milestone.title}
+                    </h3>
+                    <p class="text-gray-300 leading-relaxed">
+                      {milestone.description}
+                    </p>
+                  </div>
+                </div>
+              ))
+            }
+          </div>

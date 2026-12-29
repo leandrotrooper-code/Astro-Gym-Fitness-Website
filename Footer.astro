@@ -1,0 +1,104 @@
+---
+import { siteData, navigation, socialLinks, contactInfo } from '../data/siteData';
+
+const whatsappUrl = new URL('https://wa.me');
+whatsappUrl.pathname = '/5511994442840';
+whatsappUrl.searchParams.set('text', 'Olá! Gostaria de agendar uma aula experimental na Fort a Fit.');
+const whatsappAgendar = whatsappUrl.toString();
+---
+
+<footer class="bg-[#121016] border-t border-[#2E2838]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Sobre e Redes Sociais -->
+      <div>
+        <a href="/" class="inline-flex items-center bg-white/95 hover:bg-white px-3.5 py-2 rounded-xl shadow-sm transition-all mb-4">
+          <img
+            src="/small-logo.png"
+            alt="Fort a Fit - Studio Feminino de Musculação e Pilates"
+            class="h-12 w-auto object-contain"
+          />
+        </a>
+        {siteData.description && (
+          <p class="text-gray-400 mb-5">{siteData.description}</p>
+        )}
+        <div class="flex flex-wrap gap-3">
+          {socialLinks.map((social) => (
+            <a
+              href={siteData.social[social.name as keyof typeof siteData.social]}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-10 h-10 bg-[#1D1924] hover:bg-fuchsia-500 text-gray-300 hover:text-white rounded-lg flex items-center justify-center transition-all"
+              aria-label={social.label}
+              title={social.label}
+            >
+              <i class={`${social.icon} text-xl`}></i>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Navegação -->
+      <div>
+        <h4 class="text-lg font-semibold text-white mb-4">Navegação</h4>
+        <ul class="space-y-2">
+          {navigation.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-gray-400 hover:text-fuchsia-400 transition-colors"
+              >
+                {item.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contato -->
+      <div>
+        <h4 class="text-lg font-semibold text-white mb-4">Fale Conosco</h4>
+        <ul class="space-y-4 text-gray-400">
+          {contactInfo.slice(0, 3).map((info) => (
+            <li class="flex items-start gap-3">
+              <i class={`${info.icon} text-fuchsia-400 text-xl mt-1 shrink-0`}></i>
+              {info.link ? (
+                <a
+                  href={info.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-fuchsia-400 transition-colors leading-relaxed"
+                >
+                  {info.content}
+                </a>
+              ) : (
+                <span class="leading-relaxed">{info.content}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Agendamento Rápido -->
+      <div>
+        <h4 class="text-lg font-semibold text-white mb-4">Aula Experimental</h4>
+        <p class="text-gray-400 mb-4">
+          Turmas reduzidas de até 4 alunas. Agende seu horário diretamente pelo WhatsApp.
+        </p>
+        <a
+          href={whatsappAgendar}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-fuchsia-500 hover:bg-fuchsia-600 text-white px-5 py-3 rounded-lg font-semibold transition-colors inline-flex items-center justify-center gap-2 w-full"
+        >
+          <i class="ri-whatsapp-line text-xl"></i>
+          Agendar pelo WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="border-t border-[#2E2838] mt-8 pt-8 text-center text-gray-400">
+      <p>&copy; {new Date().getFullYear()} {siteData.name}. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>

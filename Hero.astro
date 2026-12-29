@@ -1,0 +1,85 @@
+---
+import { siteData } from '@data/siteData';
+
+const whatsappUrl = new URL('https://wa.me');
+whatsappUrl.pathname = '/5511994442840';
+whatsappUrl.searchParams.set('text', 'Olá! Gostaria de agendar uma aula experimental na Fort a Fit.');
+const whatsappAgendar = whatsappUrl.toString();
+---
+
+<section class="relative pt-16 pb-20 bg-[#121016] overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <!-- Text Content -->
+      <div class="text-center lg:text-left">
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+          {siteData.tagline}
+        </h1>
+        {siteData.description && (
+          <p class="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed">
+            {siteData.description}
+          </p>
+        )}
+        <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center lg:justify-start mb-12">
+          <a
+            href={whatsappAgendar}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-fuchsia-500 hover:bg-fuchsia-600 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105 inline-flex items-center justify-center gap-3 shadow-lg"
+          >
+            Agendar Aula Experimental
+            <i class="ri-whatsapp-line"></i>
+          </a>
+          <a
+            href="/classes"
+            class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-[#121016] px-8 py-4 rounded-lg font-bold text-lg transition-all inline-flex items-center justify-center gap-3"
+          >
+            Conhecer Modalidades
+            <i class="ri-information-line"></i>
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-6 max-w-lg mx-auto lg:mx-0">
+          <div class="text-center lg:text-left">
+            <div class="text-3xl md:text-4xl font-bold text-fuchsia-400 mb-2">100%</div>
+            <div class="text-gray-300 text-sm md:text-base">Exclusivo Feminino</div>
+          </div>
+          <div class="text-center lg:text-left">
+            <div class="text-3xl md:text-4xl font-bold text-fuchsia-400 mb-2">Máx. 4</div>
+            <div class="text-gray-300 text-sm md:text-base">Alunas por Aula</div>
+          </div>
+          <div class="text-center lg:text-left">
+            <div class="text-3xl md:text-4xl font-bold text-fuchsia-400 mb-2">Pré/Pós</div>
+            <div class="text-gray-300 text-sm md:text-base">Monitoramento Vital</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Image -->
+      <div>
+        <div class="relative">
+          <div class="aspect-square rounded-2xl overflow-hidden bg-[#1D1924] border-2 border-[#2E2838] shadow-2xl">
+            <img src="/fotos/treino-halter.webp" alt="Treinamento feminino na Fort a Fit" class="w-full h-full object-cover" fetchpriority="high" />
+          </div>
+          <div class="absolute -bottom-6 -left-6 bg-fuchsia-500 p-6 rounded-xl shadow-xl border border-fuchsia-400/30">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-[#121016] rounded-lg flex items-center justify-center">
+                <i class="ri-heart-pulse-line text-2xl text-fuchsia-400"></i>
+              </div>
+              <div>
+                <div class="text-white font-bold text-lg">Segurança Total</div>
+                <div class="text-white/90 text-sm">Gestantes, +60 e LPF</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce hidden lg:block">
+    <i class="ri-arrow-down-line text-2xl text-fuchsia-400"></i>
+  </div>
+</section>

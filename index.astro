@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Statistics from '../components/Statistics.astro';
+import Features from '../components/Features.astro';
+import Facilities from '../components/Facilities.astro';
+import Classes from '../components/Classes.astro';
+import ClassSchedule from '../components/ClassSchedule.astro';
+import PricingPlans from '../components/PricingPlans.astro';
+import SuccessStories from '../components/SuccessStories.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Gallery from '../components/Gallery.astro';
+import FAQ from '../components/FAQ.astro';
+import { siteData } from '../data/siteData';
+
+const whatsappUrl = new URL('https://wa.me');
+whatsappUrl.pathname = '/5511994442840';
+whatsappUrl.searchParams.set('text', 'Olá! Gostaria de agendar uma aula experimental na Fort a Fit.');
+const whatsappAgendar = whatsappUrl.toString();
+
+const pageDescription =
+  siteData.description ||
+  `${siteData.name} — Studio feminino em Piracaia com musculação, Pilates e turmas reduzidas de até 4 alunas.`;
+---
+
+<Layout title={`${siteData.name} - ${siteData.tagline}`} description={pageDescription}>
+  <Hero />
+  <Statistics />
+  <Features />
+  <Facilities />
+  <Classes />
+  <Gallery />
+  <ClassSchedule />
+  <PricingPlans />
+  <SuccessStories />
+  <Testimonials />
+  <FAQ />
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-linear-to-r from-fuchsia-600 via-fuchsia-500 to-purple-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+        Pronta para Transformar sua Rotina?
+      </h2>
+      <p class="text-xl text-white/95 mb-8 max-w-2xl mx-auto">
+        Venha conhecer nosso espaço exclusivo para mulheres em Piracaia com turmas de até 4 alunas por horário
+      </p>
+      <a
+        href={whatsappAgendar}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-3 bg-[#121016] text-white hover:bg-[#1D1924] px-8 py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105 shadow-lg border border-white/15"
+      >
+        Agendar Aula Experimental
+        <i class="ri-whatsapp-line text-fuchsia-400"></i>
+      </a>
+    </div>
+  </section>
+</Layout>

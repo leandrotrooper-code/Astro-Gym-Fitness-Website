@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plum-950: #121016;
+  --color-plum-900: #1D1924;
+  --color-plum-800: #2E2838;
+  --color-orchid-500: #D946EF;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #121016;
+    color: #f3f4f6;
+  }
+
+  /* Garante que botões e links nunca fiquem invisíveis */
+  a,
+  button {
+    opacity: 1;
+  }
+}
+
+/* Scrollbar discreta no tom Preto Ameixa / Orquídea */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121016;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2E2838;
+  border-radius: 9999px;
+  border: 2px solid #121016;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D946EF;
+}

@@ -1,0 +1,215 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { siteData, socialLinks, contactInfo } from '../data/siteData';
+---
+
+<Layout title={`Contato - ${siteData.name}`} description="Entre em contato conosco para agendar sua visita ou tirar dúvidas">
+  <!-- Hero Section -->
+  <section class="pt-32 pb-20 bg-linear-to-br from-[#121016] via-[#1D1924] to-[#121016]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">Fale Conosco</h1>
+        <p class="text-xl text-gray-300">
+          Estamos aqui para ajudar você na sua jornada. Entre em contato hoje mesmo!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Info & Form -->
+  <section class="py-20 bg-[#1D1924]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+        <!-- Contact Information -->
+        <div>
+          <h2 class="text-3xl font-bold text-white mb-8">Entre em Contato</h2>
+          <div class="space-y-6">
+            {contactInfo.map((info) => (
+              <div class="flex items-start gap-4">
+                <div class="bg-fuchsia-500 p-4 rounded-lg shrink-0">
+                  <i class={`${info.icon} text-2xl text-white`}></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-semibold text-white mb-2">{info.title}</h3>
+                  {Array.isArray(info.content) ? (
+                    info.content.map((line) => (
+                      <p class="text-gray-400 leading-relaxed">{line}</p>
+                    ))
+                  ) : info.link ? (
+                    <a href={info.link} class="text-gray-400 hover:text-fuchsia-400 transition-colors">
+                      {info.content}
+                    </a>
+                  ) : (
+                    <p class="text-gray-400 leading-relaxed">{info.content}</p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Social Links -->
+          <div class="mt-10">
+            <h3 class="text-xl font-semibold text-white mb-4">Siga-nos</h3>
+            <div class="flex space-x-4">
+              {socialLinks.map((social) => (
+                <a
+                  href={siteData.social[social.name as keyof typeof siteData.social]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-12 h-12 bg-[#2E2838] hover:bg-fuchsia-500 rounded-lg flex items-center justify-center transition-all"
+                  aria-label={social.label}
+                >
+                  <i class={`${social.icon} text-xl text-white`}></i>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div>
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit Expectations Section -->
+  <section class="py-20 bg-[#121016]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold text-white mb-4 text-center">O que esperar na sua visita</h2>
+      <p class="text-xl text-gray-300 mb-12 text-center max-w-2xl mx-auto">
+        Sua primeira visita é muito importante para nós. Veja como funciona:
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-12">
+        <div class="bg-[#1D1924] p-6 rounded-xl border border-[#2E2838] text-center hover:border-fuchsia-500 transition-all">
+          <div class="w-16 h-16 bg-fuchsia-500/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <i class="ri-user-search-line text-3xl text-fuchsia-400"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Tour e Avaliação</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            Apresentamos todo o espaço e conversamos sobre os seus objetivos de treino
+          </p>
+        </div>
+        <div class="bg-[#1D1924] p-6 rounded-xl border border-[#2E2838] text-center hover:border-fuchsia-500 transition-all">
+          <div class="w-16 h-16 bg-fuchsia-500/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <i class="ri-group-line text-3xl text-fuchsia-400"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Conheça Nossa Equipe</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            Conheça as profissionais que vão acompanhar você em cada etapa da sua evolução
+          </p>
+        </div>
+        <div class="bg-[#1D1924] p-6 rounded-xl border border-[#2E2838] text-center hover:border-fuchsia-500 transition-all">
+          <div class="w-16 h-16 bg-fuchsia-500/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <i class="ri-file-list-3-line text-3xl text-fuchsia-400"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Opções de Planos</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            Conheça nossos planos flexíveis, pensados para caber na sua rotina e no seu orçamento
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Response Time Section -->
+  <section class="py-20 bg-[#1D1924]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-[#121016] p-8 rounded-xl border border-[#2E2838]">
+          <div class="flex items-start gap-6">
+            <div class="bg-fuchsia-500/10 p-4 rounded-lg shrink-0">
+              <i class="ri-time-line text-4xl text-fuchsia-400"></i>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-white mb-3">Tempo de Resposta</h3>
+              <p class="text-gray-300 mb-4 leading-relaxed">
+                Temos o compromisso de responder o mais rápido possível. Veja nossos prazos:
+              </p>
+              <ul class="space-y-3">
+                <li class="flex items-start gap-3">
+                  <i class="ri-checkbox-circle-fill text-fuchsia-400 text-xl mt-0.5"></i>
+                  <div>
+                    <span class="text-white font-semibold">E-mail:</span>
+                    <span class="text-gray-300"> Respondemos em até 24 horas em dias úteis</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="ri-checkbox-circle-fill text-fuchsia-400 text-xl mt-0.5"></i>
+                  <div>
+                    <span class="text-white font-semibold">WhatsApp e Telefone:</span>
+                    <span class="text-gray-300"> Atendimento de segunda a sexta (6h às 21h) e sábado (8h às 12h)</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="ri-checkbox-circle-fill text-fuchsia-400 text-xl mt-0.5"></i>
+                  <div>
+                    <span class="text-white font-semibold">Formulário do site:</span>
+                    <span class="text-gray-300"> Confirmação em até 2 horas e resposta completa em até 24 horas</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="ri-checkbox-circle-fill text-fuchsia-400 text-xl mt-0.5"></i>
+                  <div>
+                    <span class="text-white font-semibold">Assuntos urgentes:</span>
+                    <span class="text-gray-300"> Chame diretamente no WhatsApp para atendimento imediato</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section class="py-20 bg-[#121016]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-white mb-4 text-center">Onde Estamos</h2>
+      <p class="text-gray-300 text-center mb-10">
+        Rua Benedito Viêira Silva, 280 - Centro, Piracaia - SP
+      </p>
+      <div class="max-w-5xl mx-auto bg-[#1D1924] p-4 sm:p-6 rounded-xl border border-[#2E2838] space-y-4">
+        <div class="aspect-video bg-[#2E2838] rounded-lg overflow-hidden">
+          <iframe
+            title="Mapa da Fort a Fit em Piracaia"
+            src="https://www.google.com/maps?q=Rua+Benedito+Vieira+Silva,+280,+Centro,+Piracaia,+SP&output=embed"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 px-2">
+          <div class="text-center sm:text-left">
+            <p class="text-white font-semibold">Fort a Fit — Studio Feminino</p>
+            <p class="text-gray-400 text-sm">Seg a Sex: 6h às 21h · Sáb: 8h às 12h</p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Rua+Benedito+Vieira+Silva+280+Centro+Piracaia+SP"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-fuchsia-500 hover:bg-fuchsia-600 text-white px-5 py-3 rounded-lg font-semibold transition-colors"
+            >
+              Google Maps
+              <i class="ri-map-pin-line"></i>
+            </a>
+            <a
+              href="https://waze.com/ul?q=Rua%20Benedito%20Vieira%20Silva%20280%20Piracaia%20SP&navigate=yes"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-[#2E2838] hover:bg-fuchsia-500/20 text-white px-5 py-3 rounded-lg font-semibold transition-colors border border-[#2E2838] hover:border-fuchsia-500"
+            >
+              Waze
+              <i class="ri-navigation-line"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
