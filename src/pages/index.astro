@@ -16,9 +16,13 @@ const whatsappUrl = new URL('https://wa.me');
 whatsappUrl.pathname = '/5511994442840';
 whatsappUrl.searchParams.set('text', 'Olá! Gostaria de agendar uma aula experimental na Fort a Fit.');
 const whatsappAgendar = whatsappUrl.toString();
+
+const pageDescription =
+  siteData.description ||
+  `${siteData.name} — Studio feminino em Piracaia com musculação, Pilates e turmas reduzidas de até 4 alunas.`;
 ---
 
-<Layout title={`${siteData.name} - ${siteData.tagline}`} description={siteData.description}>
+<Layout title={`${siteData.name} - ${siteData.tagline}`} description={pageDescription}>
   <Hero />
   <Statistics />
   <Features />
