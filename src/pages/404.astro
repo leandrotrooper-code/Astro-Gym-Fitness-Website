@@ -1,32 +1,29 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { siteData } from '../data/siteData';
+const whatsappUrl = new URL('https://wa.me');
+whatsappUrl.pathname = '/5511994442840';
+whatsappUrl.searchParams.set('text', 'Olá! Gostaria de agendar uma aula experimental na Fort a Fit.');
+const whatsappAgendar = whatsappUrl.toString();
 ---
 
-<Layout title={`404 - Página Não Encontrada | ${siteData.name}`} description="Página não encontrada">
-  <section class="min-h-screen flex items-center justify-center bg-linear-to-br from-slate-900 via-slate-800 to-slate-900 pt-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h1 class="text-9xl font-bold text-orange-500 mb-4">404</h1>
-      <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Página Não Encontrada</h2>
-      <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-        A página que você procura não existe ou foi movida.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center">
-        <a
-          href="/"
-          class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105 inline-flex items-center justify-center gap-3"
-        >
-          Voltar ao Início
-          <i class="ri-home-line"></i>
-        </a>
-        <a
-          href="/contact"
-          class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-slate-900 px-8 py-4 rounded-lg font-bold text-lg transition-all inline-flex items-center justify-center gap-3"
-        >
-          Fale Conosco
-          <i class="ri-mail-line"></i>
-        </a>
-      </div>
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página não encontrada — Fort a Fit</title>
+  </head>
+  <body class="bg-[#121016] text-gray-100 min-h-screen flex flex-col items-center justify-center px-6 text-center">
+    <h1 class="text-5xl font-bold text-fuchsia-400 mb-3">404</h1>
+    <p class="text-gray-300 mb-6 max-w-md">
+      Essa página não foi encontrada no studio Fort a Fit em Piracaia.
+    </p>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <a href="/" class="bg-[#1D1924] border border-[#2E2838] hover:border-fuchsia-500 text-white px-5 py-3 rounded-lg font-semibold">
+        Voltar ao Início
+      </a>
+      <a href={whatsappAgendar} target="_blank" rel="noopener noreferrer" class="bg-fuchsia-500 hover:bg-fuchsia-600 text-white px-5 py-3 rounded-lg font-semibold">
+        Agendar pelo WhatsApp
+      </a>
     </div>
-  </section>
-</Layout>
+  </body>
+</html>
