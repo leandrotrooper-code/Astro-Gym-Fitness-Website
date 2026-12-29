@@ -1,7 +1,7 @@
 export const siteData = {
   name: "Fort a Fit",
   tagline: "Studio Feminino de Musculação e Pilates",
-  description: "Espaço exclusivo para mulheres em Piracaia com atendimento individualizado, no máximo 4 alunas por aula e protocolo completo de segurança.",
+  description: "",
   address: "Benedito Viêira Silva, 280 - Centro - Piracaia - SP",
   phone: "(11) 99444-2840",
   email: "atendimento@fortafit.com.br",
