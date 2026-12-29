@@ -1,26 +1,18 @@
 ---
 import { Image } from 'astro:assets';
-import { siteData } from '@data/siteData';
-import HeroImage from "@assets/photo-1534438327276-14e5300c3a48.jpg";
+import { siteData } from '../data/siteData';
+import HeroImage from '../assets/photo-1534438327276-14e5300c3a48.jpg';
 
 const whatsappUrl = new URL('https://wa.me');
 whatsappUrl.pathname = '/5511994442840';
-whatsappUrl.searchParams.set('text', 'Olá! Gostaria de agendar uma aula experimental na Fort a Fit.');
+whatsappUrl.searchParams.set(
+  'text',
+  'Olá! Gostaria de agendar uma aula experimental na Fort a Fit.'
+);
 const whatsappAgendar = whatsappUrl.toString();
 ---
 
-<section class="relative pt-32 pb-20 bg-[#121016] overflow-hidden">
-  <!-- Logo (caso este bloco fique fora do Header) -->
-  <div class="shrink-0 flex items-center justify-center lg:justify-start max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
-    <a href="/" class="flex items-center gap-3 bg-white/95 hover:bg-white px-3.5 py-2 rounded-xl shadow-sm transition-all">
-      <img
-        src="/logo.png"
-        alt="Fort a Fit - Studio Feminino de Musculação e Pilates"
-        class="h-12 w-auto object-contain"
-      />
-    </a>
-  </div>
-
+<section class="relative pt-28 pb-20 bg-[#121016] overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <!-- Text Content -->
@@ -41,14 +33,14 @@ const whatsappAgendar = whatsappUrl.toString();
             class="bg-fuchsia-500 hover:bg-fuchsia-600 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105 inline-flex items-center justify-center gap-3 shadow-lg"
           >
             Agendar Aula Experimental
-            <i class="ri-whatsapp-line"></i>
+            <i class="ri-whatsapp-line" aria-hidden="true"></i>
           </a>
           <a
             href="/classes"
             class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-[#121016] px-8 py-4 rounded-lg font-bold text-lg transition-all inline-flex items-center justify-center gap-3"
           >
             Conhecer Modalidades
-            <i class="ri-information-line"></i>
+            <i class="ri-information-line" aria-hidden="true"></i>
           </a>
         </div>
 
@@ -85,7 +77,7 @@ const whatsappAgendar = whatsappUrl.toString();
           <div class="absolute -bottom-6 -left-6 bg-fuchsia-500 p-6 rounded-xl shadow-xl border border-fuchsia-400/30">
             <div class="flex items-center gap-3">
               <div class="w-12 h-12 bg-[#121016] rounded-lg flex items-center justify-center">
-                <i class="ri-heart-pulse-line text-2xl text-fuchsia-400"></i>
+                <i class="ri-heart-pulse-line text-2xl text-fuchsia-400" aria-hidden="true"></i>
               </div>
               <div>
                 <div class="text-white font-bold text-lg">Segurança Total</div>
@@ -100,6 +92,7 @@ const whatsappAgendar = whatsappUrl.toString();
 
   <!-- Scroll Indicator -->
   <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce hidden lg:block">
-    <i class="ri-arrow-down-line text-2xl text-fuchsia-400"></i>
+    <i class="ri-arrow-down-line text-2xl text-fuchsia-400" aria-hidden="true"></i>
   </div>
 </section>
+        
