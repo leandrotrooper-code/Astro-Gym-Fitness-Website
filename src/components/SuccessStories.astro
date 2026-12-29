@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import { successStories } from '../data/siteData';
 
 const whatsappUrl = new URL('https://wa.me');
@@ -20,34 +19,6 @@ const whatsappAgendar = whatsappUrl.toString();
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       {successStories.map((story) => (
         <div class="bg-[#121016] rounded-xl border border-[#2E2838] hover:border-fuchsia-500 transition-all overflow-hidden">
-          <div class="grid grid-cols-2 gap-2 p-2">
-            <div class="relative aspect-3/4 rounded-lg overflow-hidden">
-              <Image
-                src={story.beforeImage}
-                alt={`${story.name} início`}
-                width={400}
-                height={600}
-                class="w-full h-full object-cover"
-                loading="lazy"
-              />
-              <div class="absolute bottom-2 left-2 bg-[#1D1924]/95 text-white text-xs px-2 py-1 rounded font-bold border border-[#2E2838]">
-                Início
-              </div>
-            </div>
-            <div class="relative aspect-3/4 rounded-lg overflow-hidden">
-              <Image
-                src={story.afterImage}
-                alt={`${story.name} evolução`}
-                width={400}
-                height={600}
-                class="w-full h-full object-cover"
-                loading="lazy"
-              />
-              <div class="absolute bottom-2 left-2 bg-emerald-600/90 text-white text-xs px-2 py-1 rounded font-bold">
-                Evolução
-              </div>
-            </div>
-          </div>
           <div class="p-6">
             <div class="flex items-center justify-between mb-4 gap-2">
               <div>

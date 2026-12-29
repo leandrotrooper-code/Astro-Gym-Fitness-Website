@@ -1,38 +1,55 @@
 ---
-import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import { siteData, navigation } from '../data/siteData';
 
-interface Props {
-  title: string;
-  description?: string;
-}
+const whatsappUrl = new URL('https://wa.me');
+whatsappUrl.pathname = '/5511994442840';
+whatsappUrl.searchParams.set('text', 'Olá! Gostaria de agendar uma aula experimental na Fort a Fit.');
 
-const {
-  title,
-  description = 'Fort a Fit — Studio feminino em Piracaia com musculação, Pilates e turmas reduzidas de até 4 alunas.',
-} = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<!doctype html>
-<html lang="pt-BR" class="scroll-smooth dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#121016" />
-    <title>{title}</title>
+<header class="sticky top-0 z-50 bg-[#121016]/95 backdrop-blur border-b border-[#2E2838]">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4" aria-label="Principal">
+    <a href="/" class="inline-flex shrink-0 bg-white/95 px-3 py-1.5 rounded-xl">
+      <img src="/small-logo.png" alt={siteData.name} class="h-11 w-auto object-contain" />
+    </a>
 
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
-    />
-  </head>
-  <body class="bg-[#121016] text-gray-100 antialiased selection:bg-fuchsia-500/30 selection:text-fuchsia-200">
-    <Header />
-    <main class="min-h-screen">
-      <slot />
-    </main>
-    <Footer />
-  </body>
-</html>
+    <ul class="hidden lg:flex items-center gap-6">
+      {navigation.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={path === item.href ? 'page' : undefined}
+            class:list={['font-medium transition-colors hover:text-fuchsia-400', path === item.href ? 'text-fuchsia-400' : 'text-gray-300']}
+          >
+            {item.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <a href={whatsappUrl.toString()} target="_blank" rel="noopener noreferrer"
+      class="hidden lg:inline-flex items-center gap-2 bg-fuchsia-500 hover:bg-fuchsia-600 text-white px-5 py-2.5 rounded-lg font-semibold transition-colors">
+      <i class="ri-whatsapp-line text-xl"></i>
+      Agendar Aula
+    </a>
+
+    <details class="lg:hidden">
+      <summary class="list-none cursor-pointer w-11 h-11 flex items-center justify-center rounded-lg bg-[#1D1924] text-white" aria-label="Abrir menu">
+        <i class="ri-menu-line text-2xl"></i>
+      </summary>
+      <div class="absolute left-0 right-0 top-20 bg-[#121016] border-b border-[#2E2838] px-4 py-4 flex flex-col gap-1">
+        {navigation.map((item) => (
+          <a href={item.href} class:list={['py-3 font-medium', path === item.href ? 'text-fuchsia-400' : 'text-gray-300']}>
+            {item.name}
+          </a>
+        ))}
+        <a href={whatsappUrl.toString()} target="_blank" rel="noopener noreferrer"
+          class="mt-2 inline-flex items-center justify-center gap-2 bg-fuchsia-500 text-white px-5 py-3 rounded-lg font-semibold">
+          <i class="ri-whatsapp-line text-xl"></i>
+          Agendar Aula
+        </a>
+      </div>
+    </details>
+  </nav>
+</header>

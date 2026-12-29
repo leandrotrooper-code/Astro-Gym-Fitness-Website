@@ -1,0 +1,32 @@
+---
+const fotos = [
+  ['treino-costas', 'Treino de costas'],
+  ['pilates-invertida', 'Pilates no Cadillac'],
+  ['treino-puxada', 'Treino no cabo'],
+  ['pilates-barrel', 'Pilates no barrel'],
+  ['aluna-musculacao', 'Sala de musculação'],
+  ['pilates-suspensao', 'Pilates em suspensão'],
+  ['pilates-reformer', 'Reformer'],
+  ['pilates-sala', 'Sala de Pilates'],
+  ['pilates-cadillac', 'Estúdio de Pilates'],
+];
+---
+
+<section id="galeria" class="py-20 bg-[#1D1924]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-4xl md:text-5xl font-bold text-white mb-10 text-center">Por dentro da Fort a Fit</h2>
+    <div class="grid lg:grid-cols-3 gap-4 items-start">
+      <figure class="lg:sticky lg:top-24">
+        <video controls playsinline preload="none" poster="/video/pilates-capa.webp" class="w-full aspect-square rounded-2xl bg-black">
+          <source src="/video/pilates.mp4" type="video/mp4" />
+        </video>
+        <figcaption class="text-gray-400 mt-2 text-center">Pilates na prática</figcaption>
+      </figure>
+      <div class="lg:col-span-2 grid grid-cols-2 md:grid-cols-3 gap-3">
+        {fotos.map(([arquivo, legenda]) => (
+          <img src={`/fotos/${arquivo}.webp`} alt={legenda} loading="lazy" class="w-full aspect-3/4 object-cover rounded-xl" />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

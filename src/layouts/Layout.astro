@@ -22,6 +22,8 @@ const {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#121016" />
     <title>{title}</title>
+
+    <!-- Remix Icon (necessário para os ícones ri-* dos botões e cards) -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
@@ -29,7 +31,7 @@ const {
   </head>
   <body class="bg-[#121016] text-gray-100 antialiased selection:bg-fuchsia-500/30 selection:text-fuchsia-200">
     <Header />
-    <main class="min-h-screen pt-20">
+    <main class="min-h-screen">
       <slot />
     </main>
     <Footer />

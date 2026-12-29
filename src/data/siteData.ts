@@ -52,7 +52,7 @@ export const classes = [
     detailedDescription: "Programa de fortalecimento muscular e definição desenvolvido especificamente para o corpo feminino, respeitando objetivos individuais e limitações articulares.",
     duration: "60 min",
     difficulty: "Todos os Níveis",
-    image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=600&fit=crop&q=80",
+    image: "/fotos/musculacao-aparelhos.webp",
     benefits: ["Ganho de massa magra e tônus", "Aceleração do metabolismo", "Proteção articular e óssea", "Acompanhamento de até 4 alunas"],
     trainer: "Equipe Fort a Fit",
     whatToExpect: "Treino individualizado, correção postural e ambiente exclusivamente feminino",
@@ -63,7 +63,7 @@ export const classes = [
     detailedDescription: "Sessões focadas no controle respiratório, fortalecimento profundo do abdômen e coluna, alívio de tensões e melhora da mobilidade geral.",
     duration: "50 min",
     difficulty: "Todos os Níveis",
-    image: "https://unsplash.com",
+    image: "/fotos/pilates-aparelhos.webp",
     benefits: ["Melhora da postura", "Alívio de dores na coluna", "Aumento da flexibilidade", "Consciência corporal"],
     trainer: "Equipe Fort a Fit",
     whatToExpect: "Movimentos controlados, equipamentos modernos e atenção individualizada",
@@ -145,12 +145,12 @@ export const testimonials = [
 ];
 
 export const facilities = [
-  { title: "Sala de Musculação", description: "Equipamentos modernos selecionados para treinamento feminino seguro e eficiente.", image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=600&fit=crop&q=80" },
-  { title: "Estúdio de Pilates", description: "Aparelhos completos e acessórios para alinhamento postural, força e flexibilidade.", image: "https://unsplash.com" },
-  { title: "Avaliação e Monitoramento", description: "Aferição cardíaca, arterial e de oxigenação para sua total segurança em cada treino.", image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop&q=80" },
-  { title: "Espaço LPF e Funcional", description: "Área dedicada para exercícios respiratórios, core e mobilidade articular.", image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=600&fit=crop&q=80" },
-  { title: "Moda Fitness e Suplementos", description: "Moda fitness selecionada e suplementação (whey, creatina e acessórios) no estúdio.", image: "https://unsplash.com" },
-  { title: "Estacionamento Exclusivo", description: "Vagas exclusivas para alunas no centro de Piracaia, garantindo praticidade e segurança.", image: "https://unsplash.com" },
+  { title: "Sala de Musculação", description: "Equipamentos modernos selecionados para treinamento feminino seguro e eficiente.", image: "/fotos/musculacao-sala.webp" },
+  { title: "Estúdio de Pilates", description: "Aparelhos completos e acessórios para alinhamento postural, força e flexibilidade.", image: "/fotos/pilates-estudio.webp" },
+  { title: "Avaliação e Monitoramento", description: "Aferição cardíaca, arterial e de oxigenação para sua total segurança em cada treino.", image: "" },
+  { title: "Espaço LPF e Funcional", description: "Área dedicada para exercícios respiratórios, core e mobilidade articular.", image: "" },
+  { title: "Moda Fitness e Suplementos", description: "Moda fitness selecionada e suplementação (whey, creatina e acessórios) no estúdio.", image: "" },
+  { title: "Estacionamento Exclusivo", description: "Vagas exclusivas para alunas no centro de Piracaia, garantindo praticidade e segurança.", image: "" },
 ];
 
 export const faqs = [
@@ -217,3 +217,21 @@ export const paymentOptions = {
   trial: "Agende sua aula experimental pelo WhatsApp (11) 99444-2840",
 };
 
+
+// Valores por frequência semanal: [vezes, mensal, trimestral, semestral, anual]
+export const tabelaPrecos = [
+  { modalidade: "Musculação", valores: [
+    [1, "170,00", "494,70", "969,00", "1.836,00"],
+    [2, "225,00", "654,75", "1.282,50", "2.430,00"],
+    [3, "290,00", "844,50", "1.653,00", "3.132,00"],
+    [4, "360,00", "1.047,60", "2.052,00", "3.888,00"],
+    [5, "440,00", "1.280,40", "2.508,00", "4.752,00"],
+  ] },
+  { modalidade: "Pilates", valores: [
+    [1, "190,00", "552,90", "1.083,00", "2.052,00"],
+    [2, "270,00", "785,70", "1.539,00", "2.916,00"],
+    [3, "360,00", "1.047,60", "2.052,00", "3.888,00"],
+    [4, "570,00", "1.658,70", "3.249,00", "6.156,00"],
+    [5, "800,00", "2.328,00", "4.560,00", "8.640,00"],
+  ] },
+];
