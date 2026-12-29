@@ -7,7 +7,7 @@ whatsappUrl.searchParams.set('text', 'Olá! Gostaria de agendar uma aula experim
 const whatsappAgendar = whatsappUrl.toString();
 ---
 
-<footer class="bg-slate-900 border-t border-slate-800">
+<footer class="bg-[#121016] border-t border-[#2E2838]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
       <!-- Sobre e Redes Sociais -->
@@ -19,14 +19,16 @@ const whatsappAgendar = whatsappUrl.toString();
             class="h-12 w-auto object-contain"
           />
         </a>
-        <p class="text-gray-400 mb-5">{siteData.description}</p>
+        {siteData.description && (
+          <p class="text-gray-400 mb-5">{siteData.description}</p>
+        )}
         <div class="flex flex-wrap gap-3">
           {socialLinks.map((social) => (
             <a
               href={siteData.social[social.name as keyof typeof siteData.social]}
               target="_blank"
               rel="noopener noreferrer"
-              class="w-10 h-10 bg-slate-800 hover:bg-orange-500 text-gray-300 hover:text-white rounded-lg flex items-center justify-center transition-all"
+              class="w-10 h-10 bg-[#1D1924] hover:bg-fuchsia-500 text-gray-300 hover:text-white rounded-lg flex items-center justify-center transition-all"
               aria-label={social.label}
               title={social.label}
             >
@@ -44,7 +46,7 @@ const whatsappAgendar = whatsappUrl.toString();
             <li>
               <a
                 href={item.href}
-                class="text-gray-400 hover:text-orange-500 transition-colors"
+                class="text-gray-400 hover:text-fuchsia-400 transition-colors"
               >
                 {item.name}
               </a>
@@ -59,13 +61,13 @@ const whatsappAgendar = whatsappUrl.toString();
         <ul class="space-y-4 text-gray-400">
           {contactInfo.slice(0, 3).map((info) => (
             <li class="flex items-start gap-3">
-              <i class={`${info.icon} text-orange-500 text-xl mt-1 shrink-0`}></i>
+              <i class={`${info.icon} text-fuchsia-400 text-xl mt-1 shrink-0`}></i>
               {info.link ? (
                 <a
                   href={info.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="hover:text-orange-500 transition-colors leading-relaxed"
+                  class="hover:text-fuchsia-400 transition-colors leading-relaxed"
                 >
                   {info.content}
                 </a>
@@ -87,7 +89,7 @@ const whatsappAgendar = whatsappUrl.toString();
           href={whatsappAgendar}
           target="_blank"
           rel="noopener noreferrer"
-          class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-3 rounded-lg font-semibold transition-colors inline-flex items-center justify-center gap-2 w-full"
+          class="bg-fuchsia-500 hover:bg-fuchsia-600 text-white px-5 py-3 rounded-lg font-semibold transition-colors inline-flex items-center justify-center gap-2 w-full"
         >
           <i class="ri-whatsapp-line text-xl"></i>
           Agendar pelo WhatsApp
@@ -95,10 +97,8 @@ const whatsappAgendar = whatsappUrl.toString();
       </div>
     </div>
 
-    <div class="border-t border-slate-800 mt-8 pt-8 text-center text-gray-400">
+    <div class="border-t border-[#2E2838] mt-8 pt-8 text-center text-gray-400">
       <p>&copy; {new Date().getFullYear()} {siteData.name}. Todos os direitos reservados.</p>
     </div>
   </div>
 </footer>
-
-
