@@ -14,22 +14,28 @@
     color: #f3f4f6;
   }
 
-  /* Scrollbar discreta no tom Preto Ameixa / Orquídea */
-  ::-webkit-scrollbar {
-    width: 10px;
+  /* Garante que botões e links nunca fiquem invisíveis */
+  a,
+  button {
+    opacity: 1;
   }
+}
 
-  ::-webkit-scrollbar-track {
-    background: #121016;
-  }
+/* Scrollbar discreta no tom Preto Ameixa / Orquídea */
+::-webkit-scrollbar {
+  width: 10px;
+}
 
-  ::-webkit-scrollbar-thumb {
-    background: #2E2838;
-    border-radius: 9999px;
-    border: 2px solid #121016;
-  }
+::-webkit-scrollbar-track {
+  background: #121016;
+}
 
-  ::-webkit-scrollbar-thumb:hover {
-    background: #D946EF;
-  }
+::-webkit-scrollbar-thumb {
+  background: #2E2838;
+  border-radius: 9999px;
+  border: 2px solid #121016;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D946EF;
 }
