@@ -1,5 +1,8 @@
 ---
-import '../styles/global.css'; // ajuste o caminho se o seu CSS estiver em outro diretório
+import '../styles/global.css';
+// Descomente e ajuste conforme os arquivos reais do seu projeto:
+// import Header from '../components/Header.astro';
+// import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
@@ -20,11 +23,18 @@ const {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#121016" />
     <title>{title}</title>
+
+    <!-- Remix Icon (necessário para os ícones ri-* dos botões e cards) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    />
   </head>
   <body class="bg-[#121016] text-gray-100 antialiased selection:bg-fuchsia-500/30 selection:text-fuchsia-200">
-    <!-- Se o Header for fixed, garanta compensação de altura no main ou no Hero -->
+    <!-- <Header /> -->
     <main class="min-h-screen">
       <slot />
     </main>
+    <!-- <Footer /> -->
   </body>
 </html>
