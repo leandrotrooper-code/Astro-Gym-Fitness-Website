@@ -7,7 +7,7 @@ whatsappUrl.searchParams.set('text', 'Olá! Tenho uma dúvida sobre a Fort a Fit
 const whatsappDuvidas = whatsappUrl.toString();
 ---
 
-<section id="faq" class="py-20 bg-slate-800">
+<section id="faq" class="py-20 bg-[#1D1924]">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-16">
       <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Perguntas Frequentes</h2>
@@ -18,10 +18,10 @@ const whatsappDuvidas = whatsappUrl.toString();
 
     <div class="space-y-4">
       {faqs.map((faq) => (
-        <details class="faq-item bg-slate-900 rounded-xl border border-slate-700 hover:border-orange-500 transition-all">
+        <details class="faq-item bg-[#121016] rounded-xl border border-[#2E2838] hover:border-fuchsia-500 transition-all">
           <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
             <h3 class="text-xl font-bold text-white pr-4">{faq.question}</h3>
-            <i class="faq-icon ri-arrow-down-s-line text-2xl text-orange-500 transition-transform shrink-0"></i>
+            <i class="faq-icon ri-arrow-down-s-line text-2xl text-fuchsia-400 transition-transform shrink-0"></i>
           </summary>
           <div class="px-6 pb-6">
             <p class="text-gray-300 leading-relaxed">{faq.answer}</p>
@@ -36,7 +36,7 @@ const whatsappDuvidas = whatsappUrl.toString();
         href={whatsappDuvidas}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-3 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105"
+        class="inline-flex items-center gap-3 bg-fuchsia-500 hover:bg-fuchsia-600 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105"
       >
         Falar no WhatsApp
         <i class="ri-whatsapp-line"></i>
@@ -49,11 +49,8 @@ const whatsappDuvidas = whatsappUrl.toString();
   details summary::-webkit-details-marker {
     display: none;
   }
-  
+
   .faq-item[open] .faq-icon {
     transform: rotate(180deg);
   }
 </style>
-
-
-   
