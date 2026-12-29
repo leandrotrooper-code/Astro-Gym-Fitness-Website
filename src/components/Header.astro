@@ -1,38 +1,102 @@
 ---
-import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+const navItems = [
+  { name: 'Início', href: '/' },
+  { name: 'Quem Somos', href: '/about' },
+  { name: 'Aulas', href: '/classes' },
+  { name: 'Planos', href: '/pricing' },
+  { name: 'Contato', href: '/contact' },
+];
 
-interface Props {
-  title: string;
-  description?: string;
-}
-
-const {
-  title,
-  description = 'Fort a Fit — Studio feminino em Piracaia com musculação, Pilates e turmas reduzidas de até 4 alunas.',
-} = Astro.props;
+const whatsappAgendar =
+  'https://wa.me/5511994442840?text=' +
+  encodeURIComponent('Olá! Gostaria de agendar uma aula experimental na Fort a Fit.');
+const currentPath = Astro.url.pathname;
 ---
 
-<!doctype html>
-<html lang="pt-BR" class="scroll-smooth dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#121016" />
-    <title>{title}</title>
+<header class="fixed top-0 inset-x-0 z-50 bg-[#121016]/95 backdrop-blur-md border-b border-[#2E2838]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <a
+      href="/"
+      class="inline-flex items-center bg-white/95 hover:bg-white px-3 py-1.5 rounded-xl transition-colors shrink-0"
+      aria-label="Fort a Fit — Página inicial"
+    >
+      <img
+        src="/small-logo.png"
+        alt="Fort a Fit"
+        class="h-10 w-auto object-contain"
+      />
+    </a>
 
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
-    />
-  </head>
-  <body class="bg-[#121016] text-gray-100 antialiased selection:bg-fuchsia-500/30 selection:text-fuchsia-200">
-    <Header />
-    <main class="min-h-screen">
-      <slot />
-    </main>
-    <Footer />
-  </body>
-</html>
+    <nav class="hidden md:flex items-center gap-6" aria-label="Navegação principal">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class={
+            currentPath === item.href
+              ? 'text-sm font-semibold text-fuchsia-400 whitespace-nowrap'
+              : 'text-sm font-medium text-gray-300 hover:text-white transition-colors whitespace-nowrap'
+          }
+        >
+          {item.name}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden md:flex items-center shrink-0">
+      <a
+        href={whatsappAgendar}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 bg-fuchsia-500 hover:bg-fuchsia-600 text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors whitespace-nowrap"
+      >
+        <i class="ri-whatsapp-line text-lg" aria-hidden="true"></i>
+        <span>Agendar Aula</span>
+      </a>
+    </div>
+
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#1D1924] border border-[#2E2838] text-gray-100 hover:border-fuchsia-500 transition-colors"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Abrir menu"
+    >
+      <i class="ri-menu-line text-xl" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden bg-[#121016] border-t border-[#2E2838] px-4 py-4 space-y-3">
+    <nav class="flex flex-col gap-2" aria-label="Menu mobile">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class="py-2 px-3 rounded-lg text-gray-200 hover:bg-[#1D1924] hover:text-fuchsia-400 transition-colors"
+        >
+          {item.name}
+        </a>
+      ))}
+    </nav>
+    <a
+      href={whatsappAgendar}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="w-full inline-flex items-center justify-center gap-2 bg-fuchsia-500 hover:bg-fuchsia-600 text-white font-semibold px-4 py-3 rounded-lg transition-colors"
+    >
+      <i class="ri-whatsapp-line text-xl" aria-hidden="true"></i>
+      <span>Agendar Aula</span>
+    </a>
+  </div>
+</header>
+
+<script is:inline>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (toggleBtn && mobileMenu) {
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', isOpen);
+      toggleBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  }
+</script>
