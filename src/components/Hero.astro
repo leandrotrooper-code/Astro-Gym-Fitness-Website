@@ -1,24 +1,25 @@
 ---
 import { Image } from 'astro:assets';
 import { siteData } from '@data/siteData';
-import HeroImage from "@assets/photo-1534438327276-14e5300c3a48.jpg"
+import HeroImage from "@assets/photo-1534438327276-14e5300c3a48.jpg";
 
 const whatsappUrl = new URL('https://wa.me');
 whatsappUrl.pathname = '/5511994442840';
 whatsappUrl.searchParams.set('text', 'Olá! Gostaria de agendar uma aula experimental na Fort a Fit.');
 const whatsappAgendar = whatsappUrl.toString();
 ---
-      <!-- Logo -->
-      <div class="shrink-0 flex items-center">
-        <a href="/" class="flex items-center gap-3">
-          <img
-            src="/logo.png"
-            alt="Fort a Fit - Studio Feminino de Musculação e Pilates"
-            class="h-12 w-auto object-contain"
-          />
-        </a>
-      </div>
 
+<section class="relative pt-32 pb-20 bg-[#121016] overflow-hidden">
+  <!-- Logo (caso este bloco fique fora do Header) -->
+  <div class="shrink-0 flex items-center justify-center lg:justify-start max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+    <a href="/" class="flex items-center gap-3 bg-white/95 hover:bg-white px-3.5 py-2 rounded-xl shadow-sm transition-all">
+      <img
+        src="/logo.png"
+        alt="Fort a Fit - Studio Feminino de Musculação e Pilates"
+        class="h-12 w-auto object-contain"
+      />
+    </a>
+  </div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -27,22 +28,24 @@ const whatsappAgendar = whatsappUrl.toString();
         <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
           {siteData.tagline}
         </h1>
-        <p class="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed">
-          {siteData.description}
-        </p>
+        {siteData.description && (
+          <p class="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed">
+            {siteData.description}
+          </p>
+        )}
         <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center lg:justify-start mb-12">
           <a
             href={whatsappAgendar}
             target="_blank"
             rel="noopener noreferrer"
-            class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all transform inline-flex items-center justify-center gap-3"
+            class="bg-fuchsia-500 hover:bg-fuchsia-600 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105 inline-flex items-center justify-center gap-3 shadow-lg"
           >
             Agendar Aula Experimental
             <i class="ri-whatsapp-line"></i>
           </a>
           <a
             href="/classes"
-            class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-slate-900 px-8 py-4 rounded-lg font-bold text-lg transition-all inline-flex items-center justify-center gap-3"
+            class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-[#121016] px-8 py-4 rounded-lg font-bold text-lg transition-all inline-flex items-center justify-center gap-3"
           >
             Conhecer Modalidades
             <i class="ri-information-line"></i>
@@ -52,15 +55,15 @@ const whatsappAgendar = whatsappUrl.toString();
         <!-- Stats -->
         <div class="grid grid-cols-3 gap-6 max-w-lg mx-auto lg:mx-0">
           <div class="text-center lg:text-left">
-            <div class="text-3xl md:text-4xl font-bold text-orange-500 mb-2">100%</div>
+            <div class="text-3xl md:text-4xl font-bold text-fuchsia-400 mb-2">100%</div>
             <div class="text-gray-300 text-sm md:text-base">Exclusivo Feminino</div>
           </div>
           <div class="text-center lg:text-left">
-            <div class="text-3xl md:text-4xl font-bold text-orange-500 mb-2">Máx. 4</div>
+            <div class="text-3xl md:text-4xl font-bold text-fuchsia-400 mb-2">Máx. 4</div>
             <div class="text-gray-300 text-sm md:text-base">Alunas por Aula</div>
           </div>
           <div class="text-center lg:text-left">
-            <div class="text-3xl md:text-4xl font-bold text-orange-500 mb-2">Pré/Pós</div>
+            <div class="text-3xl md:text-4xl font-bold text-fuchsia-400 mb-2">Pré/Pós</div>
             <div class="text-gray-300 text-sm md:text-base">Monitoramento Vital</div>
           </div>
         </div>
@@ -69,7 +72,7 @@ const whatsappAgendar = whatsappUrl.toString();
       <!-- Hero Image -->
       <div class="hidden lg:block">
         <div class="relative">
-          <div class="aspect-square rounded-2xl overflow-hidden bg-slate-800 border-2 border-slate-700 shadow-2xl">
+          <div class="aspect-square rounded-2xl overflow-hidden bg-[#1D1924] border-2 border-[#2E2838] shadow-2xl">
             <Image
               src={HeroImage}
               alt="Treinamento feminino na Fort a Fit"
@@ -79,10 +82,10 @@ const whatsappAgendar = whatsappUrl.toString();
               loading="eager"
             />
           </div>
-          <div class="absolute -bottom-6 -left-6 bg-orange-500 p-6 rounded-xl shadow-xl">
+          <div class="absolute -bottom-6 -left-6 bg-fuchsia-500 p-6 rounded-xl shadow-xl border border-fuchsia-400/30">
             <div class="flex items-center gap-3">
-              <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
-                <i class="ri-heart-pulse-line text-2xl text-orange-500"></i>
+              <div class="w-12 h-12 bg-[#121016] rounded-lg flex items-center justify-center">
+                <i class="ri-heart-pulse-line text-2xl text-fuchsia-400"></i>
               </div>
               <div>
                 <div class="text-white font-bold text-lg">Segurança Total</div>
@@ -97,7 +100,6 @@ const whatsappAgendar = whatsappUrl.toString();
 
   <!-- Scroll Indicator -->
   <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce hidden lg:block">
-    <i class="ri-arrow-down-line text-2xl text-white"></i>
+    <i class="ri-arrow-down-line text-2xl text-fuchsia-400"></i>
   </div>
 </section>
-
