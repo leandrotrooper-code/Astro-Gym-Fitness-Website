@@ -1,16 +1,21 @@
 ---
-import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import { siteData, trainers, history } from "../data/siteData";
+
+const whatsappAgendar =
+  "https://wa.me/5511994442840?text=" +
+  encodeURIComponent(
+    "Olá! Gostaria de agendar uma aula experimental na Fort a Fit."
+  );
 ---
 
 <Layout
   title={`Quem Somos - ${siteData.name}`}
-  description="Conheça nossa missão, nossos valores e nossa equipe de profissionais"
+  description="Conheça nossa missão, nossos valores, nossa trajetória e a equipe da Fort a Fit em Piracaia."
 >
   <!-- Hero Section -->
   <section
-    class="pt-32 pb-20 bg-linear-to-br from-[#121016] via-[#1D1924] to-[#121016]"
+    class="pt-16 pb-20 bg-gradient-to-br from-[#121016] via-[#1D1924] to-[#121016]"
   >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto">
@@ -18,8 +23,8 @@ import { siteData, trainers, history } from "../data/siteData";
           Sobre a {siteData.name}
         </h1>
         <p class="text-xl text-gray-300">
-          Somos dedicados a ajudar você a alcançar seus objetivos e viver uma
-          vida mais saudável
+          {siteData.tagline} — um espaço exclusivo em {siteData.address} com
+          turmas reduzidas de até 4 alunas.
         </p>
       </div>
     </div>
@@ -32,14 +37,14 @@ import { siteData, trainers, history } from "../data/siteData";
         <h2 class="text-4xl font-bold text-white mb-8 text-center">
           Nossa Missão
         </h2>
-        <div class="prose prose-invert max-w-none">
-          <p class="text-xl text-gray-300 mb-6">
+        <div class="space-y-6 text-center md:text-left">
+          <p class="text-xl text-gray-300 leading-relaxed">
             Na {siteData.name}, acreditamos que treinar vai muito além da força
             física: trata-se de construir confiança, disciplina e uma
             mentalidade positiva. Nossa missão é criar um espaço acolhedor onde
             cada aluna se sinta bem-vinda e apoiada em toda a sua jornada.
           </p>
-          <p class="text-lg text-gray-400 mb-6">
+          <p class="text-lg text-gray-400 leading-relaxed">
             Oferecemos uma estrutura completa, acompanhamento especializado e um
             ambiente seguro que motiva você a superar seus limites e conquistar
             resultados reais.
@@ -62,12 +67,12 @@ import { siteData, trainers, history } from "../data/siteData";
           <div
             class="w-20 h-20 bg-fuchsia-500/10 rounded-lg flex items-center justify-center mx-auto mb-6"
           >
-            <i class="ri-trophy-line text-4xl text-fuchsia-400"></i>
+            <i class="ri-trophy-line text-4xl text-fuchsia-400" aria-hidden="true"></i>
           </div>
           <h3 class="text-2xl font-bold text-white mb-3">Excelência</h3>
           <p class="text-gray-400 leading-relaxed">
             Buscamos excelência em tudo o que fazemos, da nossa estrutura ao
-            atendimento individualizado
+            atendimento individualizado.
           </p>
         </div>
         <div
@@ -76,11 +81,11 @@ import { siteData, trainers, history } from "../data/siteData";
           <div
             class="w-20 h-20 bg-fuchsia-500/10 rounded-lg flex items-center justify-center mx-auto mb-6"
           >
-            <i class="ri-hand-heart-line text-4xl text-fuchsia-400"></i>
+            <i class="ri-hand-heart-line text-4xl text-fuchsia-400" aria-hidden="true"></i>
           </div>
           <h3 class="text-2xl font-bold text-white mb-3">Acolhimento</h3>
           <p class="text-gray-400 leading-relaxed">
-            Construímos uma comunidade de apoio onde todas podem evoluir juntas
+            Construímos uma comunidade de apoio onde todas podem evoluir juntas.
           </p>
         </div>
         <div
@@ -89,31 +94,29 @@ import { siteData, trainers, history } from "../data/siteData";
           <div
             class="w-20 h-20 bg-fuchsia-500/10 rounded-lg flex items-center justify-center mx-auto mb-6"
           >
-            <i class="ri-focus-3-line text-4xl text-fuchsia-400"></i>
+            <i class="ri-focus-3-line text-4xl text-fuchsia-400" aria-hidden="true"></i>
           </div>
           <h3 class="text-2xl font-bold text-white mb-3">Resultados</h3>
           <p class="text-gray-400 leading-relaxed">
             Foco em entregar resultados reais, seguros e mensuráveis para cada
-            aluna
+            aluna.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- History/Timeline Section -->
-  <section class="py-20 bg-[#121016]">
+  <!-- History / Timeline Section -->
+  <section class="py-20 bg-[#1D1924]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-4xl font-bold text-white mb-12 text-center">
         Nossa Trajetória
       </h2>
       <div class="max-w-4xl mx-auto">
         <div class="relative">
-          <!-- Timeline Line -->
           <div
             class="absolute left-8 top-0 bottom-0 w-0.5 bg-fuchsia-500/30 hidden md:block"
-          >
-          </div>
+          ></div>
 
           <div class="space-y-12">
             {
@@ -121,12 +124,12 @@ import { siteData, trainers, history } from "../data/siteData";
                 <div class="relative flex items-start gap-6">
                   <div class="hidden md:block shrink-0">
                     <div class="w-16 h-16 bg-fuchsia-500 rounded-full flex items-center justify-center border-4 border-[#121016]">
-                      <span class="text-white font-bold text-sm">
+                      <span class="text-white font-bold text-xs text-center px-1">
                         {milestone.year}
                       </span>
                     </div>
                   </div>
-                  <div class="flex-1 bg-[#1D1924] p-6 rounded-xl border border-[#2E2838] hover:border-fuchsia-500 transition-all">
+                  <div class="flex-1 bg-[#121016] p-6 rounded-xl border border-[#2E2838] hover:border-fuchsia-500 transition-all">
                     <div class="md:hidden mb-2">
                       <span class="bg-fuchsia-500 text-white px-3 py-1 rounded-full text-sm font-bold">
                         {milestone.year}
@@ -143,3 +146,54 @@ import { siteData, trainers, history } from "../data/siteData";
               ))
             }
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="py-20 bg-[#121016]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold text-white mb-12 text-center">
+        Nossa Equipe
+      </h2>
+      <div class="grid grid-cols-1 gap-8 max-w-4xl mx-auto">
+        {
+          trainers.map((trainer) => (
+            <div class="bg-[#1D1924] p-8 rounded-2xl border border-[#2E2838] space-y-4">
+              <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+                <div>
+                  <h3 class="text-2xl font-bold text-white">{trainer.name}</h3>
+                  <p class="text-fuchsia-400 font-medium">{trainer.role}</p>
+                </div>
+                <span class="text-sm text-gray-300 bg-[#121016] border border-[#2E2838] px-3 py-1.5 rounded-lg self-start">
+                  {trainer.experience}
+                </span>
+              </div>
+              <p class="text-gray-300 leading-relaxed">{trainer.bio}</p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                {trainer.certifications.map((cert) => (
+                  <span class="text-xs font-medium text-gray-200 bg-[#121016] border border-[#2E2838] px-3 py-1 rounded-full">
+                    {cert}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-12 text-center">
+        <a
+          href={whatsappAgendar}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-fuchsia-500 hover:bg-fuchsia-600 text-white font-semibold px-6 py-3.5 rounded-lg transition-colors"
+        >
+          <i class="ri-whatsapp-line text-xl" aria-hidden="true"></i>
+          <span>Agendar Aula Experimental</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
