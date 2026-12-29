@@ -15,7 +15,7 @@ function criarLinkWhatsApp(mensagem: string) {
 }
 ---
 
-<section id="pricing" class="py-20 bg-slate-800">
+<section id="pricing" class="py-20 bg-[#1D1924]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     {showHeading && (
       <div class="text-center mb-16">
@@ -32,12 +32,12 @@ function criarLinkWhatsApp(mensagem: string) {
         );
         return (
           <div
-            class="bg-slate-900 p-8 rounded-xl border-2 border-slate-700 hover:border-orange-500 flex flex-col justify-between transition-all"
+            class="bg-[#121016] p-8 rounded-xl border-2 border-[#2E2838] hover:border-fuchsia-500 flex flex-col justify-between transition-all"
           >
             <div>
               {plan.price && (
                 <div class="flex justify-center mb-5">
-                  <span class="bg-orange-500 text-white text-sm font-bold px-5 py-1.5 rounded-full text-center">
+                  <span class="bg-fuchsia-500 text-white text-sm font-bold px-5 py-1.5 rounded-full text-center">
                     {plan.price}
                   </span>
                 </div>
@@ -49,7 +49,7 @@ function criarLinkWhatsApp(mensagem: string) {
               <ul class="space-y-4 mb-8">
                 {plan.features.map((feature) => (
                   <li class="flex items-start text-gray-300 gap-3">
-                    <i class="ri-checkbox-circle-fill text-orange-500 text-xl shrink-0 mt-0.5"></i>
+                    <i class="ri-checkbox-circle-fill text-fuchsia-400 text-xl shrink-0 mt-0.5"></i>
                     <span class="leading-relaxed">{feature}</span>
                   </li>
                 ))}
@@ -59,7 +59,7 @@ function criarLinkWhatsApp(mensagem: string) {
               href={linkPlano}
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full px-6 py-4 rounded-lg font-bold text-lg transition-all flex items-center justify-center gap-3 bg-orange-500 hover:bg-orange-600 text-white shadow-md hover:shadow-lg"
+              class="w-full px-6 py-4 rounded-lg font-bold text-lg transition-all flex items-center justify-center gap-3 bg-fuchsia-500 hover:bg-fuchsia-600 text-white shadow-md hover:shadow-lg"
             >
               Consultar no WhatsApp
               <i class="ri-whatsapp-line"></i>
