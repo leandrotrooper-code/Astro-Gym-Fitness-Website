@@ -9,7 +9,7 @@ function criarLinkWhatsApp(mensagem: string) {
 }
 ---
 
-<section id="schedule" class="py-20 bg-slate-900">
+<section id="schedule" class="py-20 bg-[#121016]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-16">
       <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Horários de Atendimento</h2>
@@ -19,10 +19,10 @@ function criarLinkWhatsApp(mensagem: string) {
     </div>
 
     <div class="max-w-4xl mx-auto">
-      <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden">
+      <div class="bg-[#1D1924] rounded-xl border border-[#2E2838] overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full">
-            <thead class="bg-slate-900">
+            <thead class="bg-[#121016]">
               <tr>
                 <th class="px-6 py-4 text-left text-sm font-bold text-white uppercase tracking-wider">Horário</th>
                 <th class="px-6 py-4 text-left text-sm font-bold text-white uppercase tracking-wider">Modalidade</th>
@@ -30,16 +30,16 @@ function criarLinkWhatsApp(mensagem: string) {
                 <th class="px-6 py-4 text-left text-sm font-bold text-white uppercase tracking-wider">Ação</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-700">
+            <tbody class="divide-y divide-[#2E2838]">
               {classSchedule.map((schedule) => {
                 const linkHorario = criarLinkWhatsApp(
                   `Olá! Gostaria de agendar um horário para ${schedule.class} (${schedule.time}) na Fort a Fit.`
                 );
                 return (
-                  <tr class="hover:bg-slate-700/50 transition-colors">
+                  <tr class="hover:bg-[#2E2838]/40 transition-colors">
                     <td class="px-6 py-4 whitespace-nowrap">
                       <div class="flex items-center gap-2">
-                        <i class="ri-time-line text-orange-500"></i>
+                        <i class="ri-time-line text-fuchsia-400"></i>
                         <span class="text-white font-semibold">{schedule.time}</span>
                       </div>
                     </td>
@@ -54,7 +54,7 @@ function criarLinkWhatsApp(mensagem: string) {
                         href={linkHorario}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="text-orange-500 hover:text-orange-400 font-semibold flex items-center gap-2"
+                        class="text-fuchsia-400 hover:text-fuchsia-300 font-semibold flex items-center gap-2 transition-colors"
                       >
                         Agendar
                         <i class="ri-whatsapp-line"></i>
@@ -72,7 +72,7 @@ function criarLinkWhatsApp(mensagem: string) {
         <p class="text-gray-400 mb-4">Confira a disponibilidade completa da semana</p>
         <a
           href="/classes"
-          class="inline-flex items-center gap-3 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105"
+          class="inline-flex items-center gap-3 bg-fuchsia-500 hover:bg-fuchsia-600 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105"
         >
           Ver Grade Completa
           <i class="ri-calendar-line"></i>
