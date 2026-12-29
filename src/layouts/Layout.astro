@@ -1,37 +1,215 @@
 ---
-import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import Layout from "../layouts/Layout.astro";
+import { siteData, history, trainers } from "../data/siteData";
 
-interface Props {
-  title: string;
-  description?: string;
-}
+const brandName = String(siteData?.name ?? "Fort a Fit");
+const tagline = String(
+  siteData?.tagline ?? "Studio Feminino de Musculação e Pilates"
+);
+const address = String(
+  siteData?.address ?? "Benedito Viêira Silva, 280 - Centro - Piracaia - SP"
+);
+const whatsappHref = String(
+  siteData?.social?.whatsapp ?? "https://wa.me/5511994442840"
+);
 
-const {
-  title,
-  description = 'Fort a Fit — Studio feminino em Piracaia com musculação, Pilates e turmas reduzidas de até 4 alunas.',
-} = Astro.props;
+const whatsappAgendar =
+  whatsappHref +
+  (whatsappHref.includes("?") ? "&" : "?") +
+  "text=" +
+  encodeURIComponent(
+    "Olá! Gostaria de agendar uma aula experimental na Fort a Fit."
+  );
+
+const milestones = Array.isArray(history)
+  ? history.map((item, idx) => ({
+      id: idx,
+      year: String(item?.year ?? ""),
+      title: String(item?.title ?? ""),
+      description: String(item?.description ?? ""),
+    }))
+  : [];
+
+const teamMembers = Array.isArray(trainers)
+  ? trainers.map((member, idx) => ({
+      id: idx,
+      name: String(member?.name ?? ""),
+      role: String(member?.role ?? ""),
+      experience: String(member?.experience ?? ""),
+      bio: String(member?.bio ?? ""),
+      certifications: Array.isArray(member?.certifications)
+        ? member.certifications.map((c) => String(c))
+        : [],
+    }))
+  : [];
 ---
 
-<!doctype html>
-<html lang="pt-BR" class="scroll-smooth dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#121016" />
-    <title>{title}</title>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
-    />
-  </head>
-  <body class="bg-[#121016] text-gray-100 antialiased selection:bg-fuchsia-500/30 selection:text-fuchsia-200">
-    <Header />
-    <main class="min-h-screen pt-20">
-      <slot />
-    </main>
-    <Footer />
-  </body>
-</html>
+<Layout
+  title={`Quem Somos - ${brandName}`}
+  description={`Conheça nossa missão, nossos valores, nossa trajetória e a equipe da ${brandName} em Piracaia.`}
+>
+  <section
+    class="pt-16 pb-20 bg-gradient-to-br from-[#121016] via-[#1D1924] to-[#121016]"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">
+          Sobre a {brandName}
+        </h1>
+        <p class="text-xl text-gray-300">
+          {tagline} — um espaço exclusivo em {address} com turmas reduzidas de
+          até 4 alunas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-[#1D1924]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-4xl font-bold text-white mb-8 text-center">
+          Nossa Missão
+        </h2>
+        <div class="space-y-6 text-center md:text-left">
+          <p class="text-xl text-gray-300 leading-relaxed">
+            Na {brandName}, acreditamos que treinar vai muito além da força
+            física: trata-se de construir confiança, disciplina e uma
+            mentalidade positiva. Nossa missão é criar um espaço acolhedor onde
+            cada aluna se sinta bem-vinda e apoiada em toda a sua jornada.
+          </p>
+          <p class="text-lg text-gray-400 leading-relaxed">
+            Oferecemos uma estrutura completa, acompanhamento especializado e um
+            ambiente seguro que motiva você a superar seus limites e conquistar
+            resultados reais.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-[#121016]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold text-white mb-12 text-center">
+        Nossos Valores
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div
+          class="bg-[#1D1924] p-8 rounded-xl border border-[#2E2838] text-center hover:border-fuchsia-500 transition-all"
+        >
+          <div
+            class="w-20 h-20 bg-fuchsia-500/10 rounded-lg flex items-center justify-center mx-auto mb-6"
+          >
+            <i class="ri-trophy-line text-4xl text-fuchsia-400" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-3">Excelência</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Buscamos excelência em tudo o que fazemos, da nossa estrutura ao
+            atendimento individualizado.
+          </p>
+        </div>
+        <div
+          class="bg-[#1D1924] p-8 rounded-xl border border-[#2E2838] text-center hover:border-fuchsia-500 transition-all"
+        >
+          <div
+            class="w-20 h-20 bg-fuchsia-500/10 rounded-lg flex items-center justify-center mx-auto mb-6"
+          >
+            <i class="ri-hand-heart-line text-4xl text-fuchsia-400" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-3">Acolhimento</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Construímos uma comunidade de apoio onde todas podem evoluir juntas.
+          </p>
+        </div>
+        <div
+          class="bg-[#1D1924] p-8 rounded-xl border border-[#2E2838] text-center hover:border-fuchsia-500 transition-all"
+        >
+          <div
+            class="w-20 h-20 bg-fuchsia-500/10 rounded-lg flex items-center justify-center mx-auto mb-6"
+          >
+            <i class="ri-focus-3-line text-4xl text-fuchsia-400" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-3">Resultados</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Foco em entregar resultados reais, seguros e mensuráveis para cada
+            aluna.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-[#1D1924]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold text-white mb-12 text-center">
+        Nossa Trajetória
+      </h2>
+      <div class="max-w-4xl mx-auto space-y-8">
+        {milestones.map((milestone) => (
+          <div
+            key={milestone.id}
+            class="bg-[#121016] p-6 rounded-xl border border-[#2E2838] hover:border-fuchsia-500 transition-all"
+          >
+            <span class="inline-block bg-fuchsia-500 text-white px-3 py-1 rounded-full text-sm font-bold mb-3">
+              {milestone.year}
+            </span>
+            <h3 class="text-2xl font-bold text-white mb-2">
+              {milestone.title}
+            </h3>
+            <p class="text-gray-300 leading-relaxed">
+              {milestone.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-[#121016]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold text-white mb-12 text-center">
+        Nossa Equipe
+      </h2>
+      <div class="grid grid-cols-1 gap-8 max-w-4xl mx-auto">
+        {teamMembers.map((member) => (
+          <div
+            key={member.id}
+            class="bg-[#1D1924] p-8 rounded-2xl border border-[#2E2838] space-y-4"
+          >
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+              <div>
+                <h3 class="text-2xl font-bold text-white">{member.name}</h3>
+                <p class="text-fuchsia-400 font-medium">{member.role}</p>
+              </div>
+              <span class="text-sm text-gray-300 bg-[#121016] border border-[#2E2838] px-3 py-1.5 rounded-lg self-start">
+                {member.experience}
+              </span>
+            </div>
+            <p class="text-gray-300 leading-relaxed">{member.bio}</p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              {member.certifications.map((cert, cIdx) => (
+                <span
+                  key={`${member.id}-${cIdx}`}
+                  class="text-xs font-medium text-gray-200 bg-[#121016] border border-[#2E2838] px-3 py-1 rounded-full"
+                >
+                  {cert}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 text-center">
+        <a
+          href={whatsappAgendar}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-fuchsia-500 hover:bg-fuchsia-600 text-white font-semibold px-6 py-3.5 rounded-lg transition-colors"
+        >
+          <i class="ri-whatsapp-line text-xl" aria-hidden="true"></i>
+          <span>Agendar Aula Experimental</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
