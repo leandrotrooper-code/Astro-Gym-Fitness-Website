@@ -1,44 +1,30 @@
 ---
-import '../styles/global.css';
-import 'remixicon/fonts/remixicon.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { siteData } from '../data/siteData';
+import '../styles/global.css'; // ajuste o caminho se o seu CSS estiver em outro diretório
 
 interface Props {
-  title?: string;
+  title: string;
   description?: string;
 }
 
-const { title = siteData.name, description = siteData.description } = Astro.props;
+const {
+  title,
+  description = 'Fort a Fit — Studio feminino em Piracaia com musculação, Pilates e turmas reduzidas de até 4 alunas.',
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR" class="scroll-smooth dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    
-    <!-- Preconnect to external domains -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    
-    <!-- Optimized Google Fonts -->
-    <link 
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" 
-      rel="stylesheet"
-    />
-    
+    <meta name="theme-color" content="#121016" />
     <title>{title}</title>
   </head>
-  <body class="bg-slate-900 text-white antialiased">
-    <Header />
-    <main>
+  <body class="bg-[#121016] text-gray-100 antialiased selection:bg-fuchsia-500/30 selection:text-fuchsia-200">
+    <!-- Se o Header for fixed, garanta compensação de altura no main ou no Hero -->
+    <main class="min-h-screen">
       <slot />
     </main>
-    <Footer />
   </body>
 </html>
